@@ -1,0 +1,197 @@
+Alert_ID,Platform,Split,Ground_Truth,Alert_Description
+1783002761.33518,Linux,evaluation,Not Interesting,curl executed from working directory / with arguments: curl -s --max-time 5 (audit key: download_tool).
+1783002799.33542,Linux,evaluation,Not Interesting,ls executed from working directory / triggered the SSH key directory watch rule (audit key: ssh_key_access).
+1783002859.33558,Linux,evaluation,Not Interesting,ls executed from working directory / by OS background processes triggered the SSH key directory watch rule (audit key: ssh_key_access).
+1783002883.33575,Linux,evaluation,Not Interesting,PAM login session opened for user root via sudo by labuser on host labhost-VMware-Virtual-Platform.
+1783002883.33585,Linux,evaluation,Not Interesting,PAM login session closed for user root on host labhost-VMware-Virtual-Platform.
+1783002917.33621,Linux,evaluation,Not Interesting,PAM login session opened for user root via sudo by labuser on host labhost-VMware-Virtual-Platform.
+1783002917.33626,Linux,evaluation,Not Interesting,Successful sudo to ROOT executed by labuser: COMMAND=/usr/bin/tail -20 /var/log/auth.log.
+1783002917.33632,Linux,evaluation,Not Interesting,PAM login session closed for user root on host labhost-VMware-Virtual-Platform.
+1783002925.33636,Linux,evaluation,Not Interesting,systemctl executed from working directory / with arguments: systemctl list-units --type=service --state=running (audit key: gapfill_exec).
+1783003537.43812,Linux,evaluation,Interesting,systemctl executed from working directory / with arguments: systemctl --user --global is-enabled (audit key: gapfill_exec).
+1783003537.43955,Linux,evaluation,Not Interesting,wazuh-modulesd accessed a directory covered by the SSH key watch rule from working directory /var/ossec (audit key: ssh_key_access).
+1783003540.44019,Linux,evaluation,Interesting,PAM login session opened for user root via sudo by labuser on host labhost-VMware-Virtual-Platform.
+1783003540.44024,Linux,evaluation,Interesting,Successful sudo to ROOT executed from PWD=/tmp: COMMAND=/usr/bin/cat /etc/sudoers.
+1783003540.44029,Linux,evaluation,Not Interesting,PAM login session closed for user root on host labhost-VMware-Virtual-Platform.
+1783003590.44100,Linux,evaluation,Interesting,cat accessed /root/.ssh/known_hosts from working directory /tmp (audit key: ssh_key_access).
+1783003638.44136,Linux,evaluation,Interesting,find traversed the SSH key directory from working directory /tmp triggering the SSH key watch rule (audit key: ssh_key_access).
+1783003794.49326,Linux,evaluation,Not Interesting,Successful sudo to ROOT executed by labuser: COMMAND=/usr/bin/nano /etc/audit/rules.d/audit.
+1783003896.49332,Linux,evaluation,Not Interesting,PAM login session closed for user root on host labhost-VMware-Virtual-Platform.
+1783003902.49336,Linux,evaluation,Not Interesting,"Auditd configuration changed: existing audit rules removed in batch (op=remove_rule, key=shadow_access)."
+1783003902.49795,Linux,evaluation,Not Interesting,"Auditd configuration changed: daemon parameters updated (op=set, audit_backlog_limit=8192)."
+1783003902.49825,Linux,evaluation,Not Interesting,"Auditd configuration changed: new audit rules added in batch (op=add_rule, key=shadow_access)."
+1783003902.50350,Linux,evaluation,Not Interesting,PAM login session opened for user root via sudo by labuser on host labhost-VMware-Virtual-Platform.
+1783003902.50354,Linux,evaluation,Not Interesting,Successful sudo to ROOT executed by labuser: COMMAND=/usr/sbin/augenrules --load.
+1783003902.50368,Linux,evaluation,Not Interesting,Successful sudo to ROOT executed by labuser: COMMAND=/etc/audit/gapfill_execve.sh.
+1783003922.50386,Linux,evaluation,Not Interesting,Successful sudo to ROOT executed by labuser: COMMAND=/usr/sbin/auditctl -l.
+1783003974.50424,Linux,evaluation,Interesting,systemctl executed from working directory / with arguments: systemctl status ssh (audit key: gapfill_exec).
+1783003974.50449,Linux,evaluation,Interesting,Successful sudo to ROOT executed from PWD=/: COMMAND=/usr/bin/systemctl status ssh.
+1783004115.50458,Linux,evaluation,Interesting,curl executed from working directory /tmp with arguments: curl -k https://ipinfo.io/ (audit key: download_tool).
+1783004161.50478,Linux,evaluation,Interesting,systemctl executed from working directory /tmp with arguments: systemctl list-units --type=service --all (audit key: gapfill_exec).
+1783004240.50520,Linux,evaluation,Interesting,curl executed from working directory /tmp to upload a file via HTTP POST to a remote host (audit key: download_tool).
+1783004293.50543,Linux,evaluation,Interesting,wget executed from working directory /tmp with arguments: wget --post-data --timeout=5 --no-check-certificate to send data to a remote host (audit key: download_tool).
+1783004335.50567,Linux,evaluation,Interesting,bash executed from working directory /tmp with arguments: bash (audit key: gapfill_exec).
+1783004335.50623,Linux,evaluation,Interesting,bash executed from working directory /tmp with arguments: bash (audit key: gapfill_exec).
+1783004335.50586,Linux,evaluation,Interesting,bash executed from working directory /tmp with arguments: bash (audit key: gapfill_exec).
+1783004335.50604,Linux,evaluation,Interesting,bash executed from working directory /tmp with arguments: bash (audit key: gapfill_exec).
+1783004415.50642,Linux,evaluation,Interesting,PAM login session opened for user root via sudo by labuser on host labhost-VMware-Virtual-Platform.
+1783004415.50651,Linux,evaluation,Not Interesting,PAM login session closed for user root on host labhost-VMware-Virtual-Platform.
+1783004454.50655,Linux,evaluation,Interesting,/etc/shadow opened via file open syscall by ed from working directory /tmp (audit key: shadow_access).
+1783004569.50670,Linux,evaluation,Interesting,find executed from working directory /tmp with arguments: find / -name id_rsa (audit key: gapfill_exec).
+1783004570.50690,Linux,evaluation,Interesting,find traversed the SSH key directory from working directory /tmp triggering the SSH key watch rule (audit key: ssh_key_access).
+1783004632.50720,Linux,evaluation,Interesting,find executed from working directory /tmp with arguments: find / -name id_rsa (audit key: gapfill_exec).
+1783004729.50743,Linux,evaluation,Interesting,ssh executed from working directory /tmp with arguments: ssh -o StrictHostKeyChecking=no (audit key: ssh_use).
+1783004729.50765,Linux,evaluation,Interesting,ssh read /root/.ssh/known_hosts from working directory /tmp (audit key: ssh_key_access).
+1783004729.50782,Linux,evaluation,Interesting,ssh read /root/.ssh/known_hosts from working directory /tmp (audit key: ssh_key_access).
+1783004865.50846,Linux,evaluation,Interesting,PAM login session opened for user root via sudo by labuser on host labhost-VMware-Virtual-Platform.
+1783004865.50856,Linux,evaluation,Not Interesting,PAM login session closed for user root on host labhost-VMware-Virtual-Platform.
+1783004951.50868,Linux,evaluation,Interesting,/etc/sudoers written via file open syscall by sh from working directory /tmp (audit key: sudoers_change).
+1783004951.50889,Linux,evaluation,Interesting,Successful sudo to ROOT executed from PWD=/tmp: COMMAND=/usr/bin/sh -c echo Defaults !tty_tickets >> /etc/sudoers.
+1783004951.50903,Linux,evaluation,Interesting,Successful sudo to ROOT executed from PWD=/tmp: COMMAND=/usr/sbin/visudo -c -f /etc/sudoers.
+1783005013.50936,Linux,evaluation,Interesting,find traversed the SSH key directory from working directory /tmp triggering the SSH key watch rule (audit key: ssh_key_access).
+1783005013.50912,Linux,evaluation,Interesting,find executed from working directory /tmp with arguments: find /home /etc -maxdepth (audit key: gapfill_exec).
+1783005117.50952,Linux,evaluation,Interesting,bash executed from working directory /tmp with arguments: bash -c (audit key: gapfill_exec).
+1783005243.50974,Linux,evaluation,Interesting,/var/spool/cron/crontabs/persistevil written via file open syscall by sh from working directory /tmp (audit key: cron_change).
+1783005359.50994,Linux,evaluation,Interesting,cat accessed /root/.ssh/authorized_keys from working directory /tmp (audit key: ssh_key_access).
+1783005407.51011,Linux,evaluation,Interesting,/etc/systemd/system/atomic-test.service written via file open syscall by sh from working directory /tmp (audit key: systemd_change).
+1783005407.51214,Linux,evaluation,Interesting,systemctl executed from working directory /tmp with arguments: systemctl daemon-reload (audit key: gapfill_exec).
+1783005407.51276,Linux,evaluation,Interesting,bash executed from working directory / with arguments: /bin/bash -c echo atomictest (audit key: gapfill_exec).
+1783005503.51329,Linux,evaluation,Interesting,"Auditd daemon terminated (op=terminate, auid=root, uid=root) on host labhost-VMware-Virtual-Platform."
+1783005503.51354,Linux,evaluation,Interesting,PAM login session opened for user root via sudo by labuser on host labhost-VMware-Virtual-Platform.
+1783005503.51359,Linux,evaluation,Interesting,Successful sudo to ROOT executed from PWD=/tmp: COMMAND=/usr/bin/systemctl stop auditd.
+1783005503.51364,Linux,evaluation,Not Interesting,PAM login session closed for user root on host labhost-VMware-Virtual-Platform.
+1783006238.51384,Linux,evaluation,Not Interesting,PAM login session opened for user root via sudo by labuser on host labhost-VMware-Virtual-Platform.
+1783006238.51394,Linux,evaluation,Not Interesting,PAM login session closed for user root on host labhost-VMware-Virtual-Platform.
+1783006286.51402,Linux,evaluation,Not Interesting,Successful sudo to ROOT executed by labuser: COMMAND=/usr/bin/journalctl -n 15 --no-pager.
+1782987039.64473,Linux,evaluation,Not Interesting,dpkg reported a package in half-configured state on host labhost-VMware-Virtual-Platform during package manager operation.
+1782985400.23539,Linux,evaluation,Not Interesting,Auditd reported an AppArmor DENIED permission check on host labhost-VMware-Virtual-Platform.
+1782985412.42800,Linux,evaluation,Not Interesting,Rootcheck scan reported a possible trojaned version of a system binary based on generic string signature matching on host labhost-VMware-Virtual-Platform.
+1782985403.36971,Linux,evaluation,Not Interesting,Systemd reported a service exited due to a failure on host labhost-VMware-Virtual-Platform.
+1782987732.93854,Linux,evaluation,Not Interesting,Wazuh netstat check detected a change in listening port status on host labhost-VMware-Virtual-Platform.
+1782987493.83081,Linux,evaluation,Not Interesting,Wazuh detected that a log file was rotated (inode changed) on host labhost-VMware-Virtual-Platform.
+1782994778.31300,Linux,evaluation,Not Interesting,Successful sudo to ROOT executed by labuser on host labhost-VMware-Virtual-Platform: COMMAND=/usr/sbin/auditctl -l
+1782995300.31466,Linux,evaluation,Not Interesting,Successful sudo to ROOT executed by labuser on host labhost-VMware-Virtual-Platform: COMMAND=/usr/bin/tail -20 /var/log/syslog
+1782994792.31314,Linux,evaluation,Not Interesting,Successful sudo to ROOT executed by labuser on host labhost-VMware-Virtual-Platform: COMMAND=/usr/bin/systemctl status auditd
+1782997829.32217,Linux,evaluation,Not Interesting,Successful sudo to ROOT executed by labuser on host labhost-VMware-Virtual-Platform: COMMAND=/usr/sbin/ausearch -k gapfill_exec --start recent
+1782998665.32289,Linux,evaluation,Not Interesting,Successful sudo to ROOT executed by labuser on host labhost-VMware-Virtual-Platform: COMMAND=/usr/bin/grep -i audit /var/ossec/logs/ossec.log
+1782995264.31376,Linux,evaluation,Not Interesting,Successful sudo to ROOT executed by labuser on host labhost-VMware-Virtual-Platform: COMMAND=/usr/bin/apt install wtmpdb
+1782995314.31484,Linux,evaluation,Not Interesting,Successful sudo to ROOT executed by labuser on host labhost-VMware-Virtual-Platform: COMMAND=/usr/bin/tail -20 /var/log/auth.log
+1782997002.32085,Linux,evaluation,Not Interesting,Successful sudo to ROOT executed by labuser on host labhost-VMware-Virtual-Platform: COMMAND=/usr/bin/systemctl status wazuh-agent
+1782997763.32188,Linux,evaluation,Not Interesting,Successful sudo to ROOT executed by labuser on host labhost-VMware-Virtual-Platform: COMMAND=/usr/sbin/ausearch -k download_tool --start recent
+1782997785.32202,Linux,evaluation,Not Interesting,Successful sudo to ROOT executed by labuser on host labhost-VMware-Virtual-Platform: COMMAND=/usr/sbin/ausearch -k shadow_access --start recent
+1782998543.32261,Linux,evaluation,Not Interesting,Successful sudo to ROOT executed by labuser on host labhost-VMware-Virtual-Platform: COMMAND=/usr/bin/ls -lh /var/log/audit/audit.log
+1782998543.32275,Linux,evaluation,Not Interesting,Successful sudo to ROOT executed by labuser on host labhost-VMware-Virtual-Platform: COMMAND=/usr/bin/tail -5 /var/log/audit/audit.log
+1782998519.32246,Linux,evaluation,Not Interesting,Successful sudo to ROOT executed by labuser on host labhost-VMware-Virtual-Platform: COMMAND=/usr/bin/grep -B2 -A5 audit.log /var/ossec/etc/ossec.conf
+1782998477.32231,Linux,evaluation,Not Interesting,Successful sudo to ROOT executed by labuser on host labhost-VMware-Virtual-Platform: COMMAND=/usr/bin/grep -A5 audit /var/ossec/etc/ossec.conf
+1782987132.68336,Linux,evaluation,Not Interesting,PAM login session opened for user root via sudo by labuser on host labhost-VMware-Virtual-Platform.
+1782987852.99620,Linux,evaluation,Not Interesting,PAM login session opened for user root via sudo by labuser on host labhost-VMware-Virtual-Platform.
+1782985402.33444,Linux,evaluation,Not Interesting,PAM login session opened for user root via sudo by labuser on host labhost-VMware-Virtual-Platform.
+1782987060.65773,Linux,evaluation,Not Interesting,PAM login session closed for user root on host labhost-VMware-Virtual-Platform.
+1782994664.31023,Linux,evaluation,Not Interesting,PAM login session closed for user root on host labhost-VMware-Virtual-Platform.
+1782994778.31305,Linux,evaluation,Not Interesting,PAM login session closed for user root on host labhost-VMware-Virtual-Platform.
+1783006633.51598,Linux,evaluation,Not Interesting,Auditd configuration changed: existing audit rules removed in batch (op=remove_rule) on host labhost-VMware-Virtual-Platform.
+1783006633.52398,Linux,evaluation,Not Interesting,Auditd configuration changed: daemon parameters updated (op=set) on host labhost-VMware-Virtual-Platform.
+1783006633.51696,Linux,evaluation,Not Interesting,Auditd configuration changed: new audit rules added in batch (op=add_rule) on host labhost-VMware-Virtual-Platform.
+1783006634.52716,Linux,evaluation,Not Interesting,Successful sudo to ROOT executed by labuser on host labhost-VMware-Virtual-Platform: COMMAND=/usr/bin/systemctl start auditd
+1783006632.51454,Linux,evaluation,Not Interesting,PAM login session opened for user root via sudo by labuser on host labhost-VMware-Virtual-Platform.
+1783006634.52712,Linux,evaluation,Not Interesting,PAM login session opened for user root via sudo by labuser on host labhost-VMware-Virtual-Platform.
+1783006632.51445,Linux,evaluation,Not Interesting,PAM login session closed for user root on host labhost-VMware-Virtual-Platform.
+1783006635.52721,Linux,evaluation,Not Interesting,PAM login session closed for user root on host labhost-VMware-Virtual-Platform.
+1783011605.54206,Linux,evaluation,Not Interesting,Auditd reported an AppArmor DENIED permission check on host labhost-VMware-Virtual-Platform.
+1782985406.39102,Windows,evaluation,Not Interesting,CIS benchmark check: Windows Security Configuration Assessment found 'Account lockout duration' policy does not meet the required minimum (15 or more minutes).
+1782985406.41749,Windows,evaluation,Not Interesting,CIS benchmark check: Windows Security Configuration Assessment confirmed 'Guest account status' is set to Disabled.
+1782985837.48685,Windows,evaluation,Not Interesting,CIS benchmark check: Windows Security Configuration Assessment found 'Enforce password history' policy does not meet the required minimum (24 or more passwords).
+1782987000.63475,Windows,evaluation,Not Interesting,Windows service startup type changed on host DESKTOP-DDGHRNC.
+1782987676.91593,Windows,evaluation,Not Interesting,Special privileges (EventID 4672) assigned to the SYSTEM account on host DESKTOP-DDGHRNC.
+1782988043.10262,Windows,evaluation,Not Interesting,Application event log summary (EventID 1001) generated by McLogEvent on host DESKTOP-DDGHRNC.
+1782988272.10464,Windows,evaluation,Interesting,net1.exe executed by net.exe to enumerate local user accounts: net1 user.
+1782988272.10519,Windows,evaluation,Interesting,net.exe executed by powershell.exe to enumerate local user accounts: net user.
+1782988293.10576,Windows,evaluation,Interesting,net.exe executed by powershell.exe to enumerate local administrator group members: net localgroup administrators.
+1782988293.10635,Windows,evaluation,Interesting,net1.exe executed by net.exe to enumerate local administrator group members: net1 localgroup administrators.
+1782988462.10836,Windows,evaluation,Not Interesting,Executable file created in C:\Windows by mousocoreworker.exe from a SoftwareDistribution package.
+1782988835.11377,Windows,evaluation,Interesting,systeminfo.exe executed by powershell.exe to retrieve local system information.
+1782988837.11436,Windows,evaluation,Not Interesting,Special privileges (EventID 4672) assigned to the SYSTEM account on host DESKTOP-DDGHRNC.
+1782989167.11883,Windows,evaluation,Not Interesting,ESENT database engine instance started (EventID 102) on host DESKTOP-DDGHRNC.
+1782989167.11896,Windows,evaluation,Not Interesting,ESENT database engine initiated recovery steps (EventID 300) on host DESKTOP-DDGHRNC.
+1782989167.11909,Windows,evaluation,Not Interesting,ESENT database engine replayed a log file during recovery (EventID 301) on host DESKTOP-DDGHRNC.
+1782989167.11933,Windows,evaluation,Not Interesting,ESENT database engine completed the recovery process (EventID 302) on host DESKTOP-DDGHRNC.
+1782989167.11945,Windows,evaluation,Not Interesting,ESENT database engine attached a database (EventID 326) on host DESKTOP-DDGHRNC.
+1782989172.12038,Windows,evaluation,Not Interesting,Executable file created in user Temp directory by cleanmgr.exe from a Windows Update DISM package.
+1782989302.12805,Windows,evaluation,Interesting,powershell.exe executed by splunkd.exe to enumerate local users and groups: net user; get-localuser; get-localgroupmember.
+1782989302.12871,Windows,evaluation,Not Interesting,PowerShell script policy test file (__PSScriptPolicyTest) created in user Temp directory by powershell.exe (EventID 11).
+1782989304.13017,Windows,evaluation,Interesting,net.exe executed by powershell.exe to enumerate local group membership: net localgroup.
+1782989304.13081,Windows,evaluation,Interesting,net1.exe executed by net.exe to enumerate local group membership: net1 localgroup.
+1782989388.13164,Windows,evaluation,Interesting,"cmd.exe executed by splunkd.exe to run multiple WMIC hardware information queries: wmic cpu, MEMPHYSICAL, baseboard, BIOS, VideoController."
+1782989388.13238,Windows,evaluation,Interesting,WMIC.exe executed by cmd.exe to retrieve CPU name: wmic cpu get name.
+1782989389.13818,Windows,evaluation,Interesting,"WMIC.exe executed by cmd.exe to retrieve OS caption, architecture, and version: wmic OS get Caption,OSArchitecture,Version."
+1782989432.13962,Windows,evaluation,Interesting,cmd.exe executed by splunkd.exe to enumerate local group names via WMIC: wmic group get name.
+1782989495.14074,Windows,evaluation,Interesting,cmd.exe executed by splunkd.exe to query registry run keys and startup entries across HKLM and HKCU hives.
+1782989521.14207,Windows,evaluation,Not Interesting,Special privileges (EventID 4672) assigned to the SYSTEM account on host DESKTOP-DDGHRNC.
+1782989543.14240,Windows,evaluation,Not Interesting,PowerShell script policy test file (__PSScriptPolicyTest) created in user Temp directory by powershell.exe (EventID 11).
+1782989630.14296,Windows,evaluation,Interesting,powershell.exe executed by splunkd.exe to query Win32_Service for services with unquoted executable paths.
+1782989714.14419,Windows,evaluation,Interesting,powershell.exe executed by splunkd.exe with a base64-encoded payload passed as an ExecutionPolicy Bypass command.
+1782989714.14488,Windows,evaluation,Not Interesting,PowerShell script policy test file (__PSScriptPolicyTest) created in user Temp directory by powershell.exe (EventID 11).
+1782989714.14516,Windows,evaluation,Interesting,powershell.exe executed by powershell.exe using the -EncodedCommand parameter to run a base64-encoded command.
+1782989768.14645,Windows,evaluation,Interesting,powershell.exe executed by powershell.exe using IEX to invoke a command from an encoded string.
+1782989769.14759,Windows,evaluation,Not Interesting,File created in user AppData\Roaming\Microsoft\Windows\Start Menu by MsMpEng.exe (EventID 11).
+1782989801.15043,Windows,evaluation,Not Interesting,Special privileges (EventID 4672) assigned to the SYSTEM account on host DESKTOP-DDGHRNC.
+1782989830.15108,Windows,evaluation,Interesting,cmd.exe executed by splunkd.exe to add a Windows Defender exclusion path via WMIC: MSFT_MpPreference call Add ExclusionPath.
+1782989866.15232,Windows,evaluation,Interesting,cmd.exe executed by splunkd.exe to disable Windows Defender AntiSpyware via registry: reg add HKLM\Software\Policies\Microsoft\Windows Defender /v DisableAntiSpyware.
+1782989919.18156,Windows,evaluation,Interesting,powershell.exe executed by splunkd.exe to delete the PowerShell command history file: Remove-Item (Get-PSReadlineOption).HistorySavePath.
+1782989919.18217,Windows,evaluation,Not Interesting,PowerShell script policy test file (__PSScriptPolicyTest) created in user Temp directory by powershell.exe (EventID 11).
+1782989964.18246,Windows,evaluation,Interesting,cmd.exe executed by splunkd.exe to copy powershell.exe to the user AppData directory as taskhostw.exe.
+1782989964.18308,Windows,evaluation,Interesting,cmd.exe executed by cmd.exe to launch a renamed PowerShell binary from AppData\Roaming\taskhostw.exe.
+1782990000.18397,Windows,evaluation,Interesting,cmd.exe executed by splunkd.exe to perform repeated logon attempts against a local user account.
+1782990036.18478,Windows,evaluation,Interesting,cmd.exe executed by splunkd.exe to query current user identity and enumerate local user accounts: whoami && net user.
+1782990171.19306,Windows,evaluation,Interesting,cmd.exe executed by splunkd.exe to query HKLM and HKCU registry hives for password-related string values.
+1782990250.19395,Windows,evaluation,Interesting,"cmd.exe executed by splunkd.exe to search C:\Users recursively for files matching *.config, *.key, and *password* patterns."
+1782990337.19559,Windows,evaluation,Interesting,powershell.exe executed by splunkd.exe to search PowerShell history files across user profiles for credential-related strings.
+1782990384.19654,Windows,evaluation,Interesting,powershell.exe executed by splunkd.exe to create a new local user account with no password: New-LocalUser -Name TestUser_PowerShell -NoPassword.
+1782990384.19743,Windows,evaluation,Interesting,Domain Users group membership changed (EventID 4728) on host DESKTOP-DDGHRNC.
+1782990384.19775,Windows,evaluation,Interesting,New local user account created (EventID 4720): account name TestUser_PowerShell on host DESKTOP-DDGHRNC.
+1782990435.19936,Windows,evaluation,Interesting,cmd.exe executed by splunkd.exe to query and attempt to start a Windows service: sc query LabTestSvc.
+1782990435.19996,Windows,evaluation,Interesting,sc.exe executed by cmd.exe to query a Windows service status: sc query LabTestSvc.
+1782990495.20119,Windows,evaluation,Interesting,powershell.exe executed by splunkd.exe to create a TCP client connection to 127.0.0.1:4444 and open a TCP listener on port 4445.
+1782990495.20185,Windows,evaluation,Not Interesting,PowerShell script policy test file (__PSScriptPolicyTest) created in user Temp directory by powershell.exe (EventID 11).
+1782990659.20556,Windows,evaluation,Interesting,"powershell.exe executed by splunkd.exe to create HKCU:\software\classes\ms-settings\shell\open\command registry key pointing to cmd.exe, then launch fodhelper.exe."
+1782990659.20662,Windows,evaluation,Interesting,Registry value written to HKU\...\ms-settings\shell\open\command by powershell.exe (EventID 13): value set to powershell.exe path.
+1782990659.20693,Windows,evaluation,Interesting,Registry value written to HKU\...\ms-settings\shell\open\command by powershell.exe (EventID 13): value set to cmd.exe path.
+1782990699.20724,Windows,evaluation,Interesting,cmd.exe executed by splunkd.exe to run WMIC process list using a local XSL format file: wmic process list /FORMAT:e3e9ba_wmicscript.xsl.
+1782990699.20782,Windows,evaluation,Interesting,WMIC.exe executed by cmd.exe to list processes using a local XSL script: wmic process list /FORMAT:e3e9ba_wmicscript.xsl.
+1782990759.21190,Windows,evaluation,Not Interesting,DLL file created in C:\Windows\SoftwareDistribution\Download by svchost.exe from a Windows Update package (EventID 11).
+1782990762.21452,Windows,evaluation,Interesting,cmd.exe executed by splunkd.exe to disable a Windows event log channel: wevtutil sl Microsoft-Windows-IKE/Operational /e:false.
+1782990762.21511,Windows,evaluation,Interesting,wevtutil.exe executed by cmd.exe to disable the Microsoft-Windows-IKE/Operational event log channel.
+1782990811.21612,Windows,evaluation,Interesting,powershell.exe executed by splunkd.exe to disable Windows Defender real-time monitoring: Set-MpPreference -DisableRealtimeMonitoring $true.
+1782990869.21706,Windows,evaluation,Interesting,Windows Security Event Log cleared (EventID 1102) on host DESKTOP-DDGHRNC.
+1782990870.21727,Windows,evaluation,Interesting,cmd.exe executed by splunkd.exe to clear the Windows Security Event Log: wevtutil cl Security.
+1782990870.21786,Windows,evaluation,Interesting,wevtutil.exe executed by cmd.exe to clear the Windows Security Event Log: wevtutil cl Security.
+1782991531.21843,Windows,evaluation,Interesting,powershell.exe executed by splunkd.exe to run a nested PowerShell command disabling real-time monitoring: Set-MpPreference -DisableRealtimeMonitoring $true.
+1782991535.22144,Windows,evaluation,Interesting,powershell.exe executed by splunkd.exe to remove the HKCU:\software\classes\ms-settings registry key.
+1782991540.22323,Windows,evaluation,Interesting,User account disabled and deleted (EventID 4726): account name TestUser_PowerShell on host DESKTOP-DDGHRNC.
+1782991541.22352,Windows,evaluation,Interesting,powershell.exe executed by splunkd.exe to delete a staged zip archive from the Windows Temp directory.
+1782991543.22442,Windows,evaluation,Interesting,powershell.exe executed by splunkd.exe to remove a staging directory from the Windows Temp directory.
+1782991545.22531,Windows,evaluation,Interesting,cmd.exe executed by splunkd.exe to delete an executable file from the user AppData\Roaming directory.
+1782991546.22590,Windows,evaluation,Interesting,cmd.exe executed by splunkd.exe to re-enable Windows Defender AntiSpyware via registry: reg add HKLM\Software\Policies\Microsoft\Windows Defender /v DisableAntiSpyware /d 0.
+1782991546.23792,Windows,evaluation,Interesting,reg.exe executed by cmd.exe to re-enable Windows Defender real-time monitoring: reg add HKLM\Software\Policies\Microsoft\Windows Defender\Real-Time Protection /v DisableRealtimeMonitoring /d 0.
+1782991549.25513,Windows,evaluation,Interesting,cmd.exe executed by splunkd.exe to remove a Windows Defender exclusion path via WMIC: MSFT_MpPreference call Remove ExclusionPath.
+1782991549.25575,Windows,evaluation,Interesting,WMIC.exe executed by cmd.exe to remove a Windows Defender exclusion path: /Namespace:\\root\Microsoft\Windows\Defender class MSFT_MpPreference call Remove ExclusionPath.
+1782994323.30951,Windows,evaluation,Not Interesting,PowerShell script policy test file (__PSScriptPolicyTest) created in user Temp directory by powershell.exe (EventID 11). File: C:\\Users\\PROGRESSIVE\\AppData\\Local\\Temp\\__PSScriptPolicyTest_lhecoxqi.1kj.
+1782995883.31505,Windows,evaluation,Not Interesting,PowerShell script policy test file (__PSScriptPolicyTest) created in user Temp directory by powershell.exe (EventID 11). File: C:\\Users\\PROGRESSIVE\\AppData\\Local\\Temp\\__PSScriptPolicyTest_txmnymbk.n5z.
+1782996451.31670,Windows,evaluation,Not Interesting,PowerShell script policy test file (__PSScriptPolicyTest) created in user Temp directory by powershell.exe (EventID 11). File: C:\\Users\\PROGRESSIVE\\AppData\\Local\\Temp\\__PSScriptPolicyTest_j04weq5o.3ow.
+1782996704.32030,Windows,evaluation,Not Interesting,PowerShell script policy test file (__PSScriptPolicyTest) created in user Temp directory by powershell.exe (EventID 11). File: C:\\Users\\PROGRESSIVE\\AppData\\Local\\Temp\\__PSScriptPolicyTest_re5agkif.43y.
+1783008269.53259,Windows,evaluation,Not Interesting,Windows license activation (slui.exe) failed on host DESKTOP-DDGHRNC.
+1783010156.53536,Windows,evaluation,Not Interesting,Name resolution for WPAD timed out on host DESKTOP-DDGHRNC.
+1783011160.54067,Windows,evaluation,Not Interesting,PowerShell script policy test file (__PSScriptPolicyTest) created in user Temp directory by powershell.exe (EventID 11). File: C:\\Users\\PROGRESSIVE\\AppData\\Local\\Temp\\__PSScriptPolicyTest_y5rtfxf4.vbb.
+1783011217.54096,Windows,evaluation,Not Interesting,PowerShell script policy test file (__PSScriptPolicyTest) created in user Temp directory by powershell.exe (EventID 11). File: C:\\Users\\PROGRESSIVE\\AppData\\Local\\Temp\\__PSScriptPolicyTest_igoqqrak.dkk.
+1783011264.54124,Windows,evaluation,Not Interesting,PowerShell script policy test file (__PSScriptPolicyTest) created in user Temp directory by powershell.exe (EventID 11). File: C:\\Users\\PROGRESSIVE\\AppData\\Local\\Temp\\__PSScriptPolicyTest_5jiyvpme.af3.
+1783016122.56314,Windows,evaluation,Not Interesting,Windows license activation (slui.exe) failed on host DESKTOP-DDGHRNC.
+1783016140.56337,Windows,evaluation,Not Interesting,System clock time changed on host DESKTOP-DDGHRNC.
+1783016141.56370,Windows,evaluation,Not Interesting,System clock time changed on host DESKTOP-DDGHRNC.
+1783004415.50646,Linux,fewshot_heldout,Interesting,Successful sudo to ROOT executed from PWD=/tmp: COMMAND=/usr/bin/cat /etc/shadow.
+1783003638.44116,Linux,fewshot_heldout,Interesting,find executed from working directory /tmp with arguments: find / -perm -4000 (audit key: gapfill_exec).
+1782989866.16435,Windows,fewshot_heldout,Interesting,reg.exe executed by cmd.exe to disable Windows Defender real-time monitoring: reg add HKLM\Software\Policies\Microsoft\Windows Defender\Real-Time Protection /v DisableRealtimeMonitoring.
+1782990284.19455,Windows,fewshot_heldout,Interesting,powershell.exe executed by splunkd.exe to create a staging directory in %TEMP% and compress files into a zip archive.
+1782987041.64781,Linux,fewshot_heldout,Not Interesting,dpkg reported a new package successfully installed on host labhost-VMware-Virtual-Platform during package manager operation.
+1783002883.33580,Linux,fewshot_heldout,Not Interesting,Successful sudo to ROOT executed by labuser: COMMAND=/usr/bin/tail -20 /var/log/syslog.
+1782988452.10723,Windows,fewshot_heldout,Not Interesting,Software Protection Platform service (sppsvc) scheduled successfully (EventID 16384).
+1782988632.11359,Windows,fewshot_heldout,Not Interesting,Volume Shadow Copy Service shut down due to idle timeout (EventID 8224).
