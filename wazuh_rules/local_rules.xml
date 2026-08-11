@@ -1,0 +1,599 @@
+<!-- Local rules -->
+<!-- Modify it at your will. -->
+<!-- Copyright (C) 2015, Wazuh Inc. -->
+<!-- Example -->
+
+<group name="caldera,linux,window,macos">
+  <rule id="100174" level="8">
+    <if_sid>5716</if_sid>
+    <field name="agent.os.platform">ubuntu</field>
+    <description>Caldera Linux: Failed SSH login attempt detected (possible brute force indicator)</description>
+    <mitre>
+      <id>T1110.001</id>
+    </mitre>
+    <group>authentication_failures,caldera_credentials</group>
+  </rule>
+
+  <rule id="100175" level="7">
+    <if_sid>5715</if_sid>
+    <field name="agent.os.platform">ubuntu</field>
+    <description>Caldera Linux: Successful SSH login following recent authentication failures</description>
+    <mitre>
+      <id>T1078</id>
+    </mitre>
+    <group>authentication_success,caldera_credentials</group>
+  </rule>
+
+  <rule id="100176" level="8">
+    <field name="data.process.commandline" type="pcre2">(?i)find.*(\.conf|\.key|passwd)</field>
+    <description>Caldera Linux: Discovery search for sensitive file types (configs, keys, credentials)</description>
+    <mitre>
+      <id>T1005</id>
+    </mitre>
+    <group>caldera_collection</group>
+  </rule>
+
+  <rule id="100177" level="9">
+    <field name="data.process.commandline" type="pcre2">(?i)tar\s+.*-c.*(staged_archive|\.staged_data)</field>
+    <description>Caldera Linux: Archive creation of staged/collected data in temporary directory</description>
+    <mitre>
+      <id>T1560</id>
+    </mitre>
+    <group>caldera_collection</group>
+  </rule>
+
+  <rule id="100178" level="12">
+    <field name="data.process.commandline" type="pcre2">/dev/tcp/</field>
+    <description>Caldera Linux: Bash /dev/tcp redirection detected (possible reverse shell)</description>
+    <mitre>
+      <id>T1071</id>
+    </mitre>
+    <group>caldera_command_and_control</group>
+  </rule>
+
+  <rule id="100179" level="10">
+    <field name="data.process.commandline">(?i)nc -l</field>
+    <description>Caldera Linux: Netcat listener invocation detected (possible C2 listener setup)</description>
+    <mitre>
+      <id>T1059.004</id>
+    </mitre>
+    <group>caldera_command_and_control</group>
+  </rule>
+
+  <rule id="100180" level="13">
+    <field name="data.process.commandline" type="pcre2">(?i)truncate\s+.*s\s+0.*auth\.log</field>
+    <description>Caldera Linux: Auth log truncation attempt detected (anti-forensic log clearing)</description>
+    <mitre>
+      <id>T1070.002</id>
+    </mitre>
+    <group>caldera_defense_evasion</group>
+  </rule>
+
+  <rule id="100181" level="12">
+    <field name="data.process.commandline">(?i)systemctl stop auditd</field>
+    <description>Caldera Linux: Attempt to stop auditd service detected (security tool tampering)</description>
+    <mitre>
+      <id>T1562.001</id>
+    </mitre>
+    <group>caldera_defense_evasion</group>
+  </rule>
+
+  <rule id="100182" level="8">
+    <field name="data.process.commandline">(?i)find / -perm -4000</field>
+    <description>Caldera Linux: SUID/SGID binary enumeration detected (privilege escalation reconnaissance)</description>
+    <mitre>
+      <id>T1548.001</id>
+    </mitre>
+    <group>caldera_discovery</group>
+  </rule>
+
+  <rule id="100183" level="11">
+    <field name="data.process.commandline">(?i)labtest_suid</field>
+    <description>Caldera Linux: Execution of test SUID binary detected (privilege escalation attempt)</description>
+    <mitre>
+      <id>T1548.001</id>
+    </mitre>
+    <group>caldera_privilege_escalation</group>
+  </rule>
+
+<rule id="100194" level="10">
+    <decoded_as>sudo</decoded_as>
+    <if_sid>5402,5403</if_sid>
+   <field name="pwd">^/tmp|^/private/tmp</field>
+    <description>Caldera macOS: Sudo from /tmp possible privilege escalation (T1548.003)</description>
+    <mitre><id>T1548.003</id></mitre>
+    <group>caldera_privesc,macos</group>
+  </rule>
+
+ <rule id="100195" level="10">
+    <if_sid>100194</if_sid>
+    <regex type="pcre2">COMMAND=.*find.*-perm.*4000</regex>
+    <description>Caldera macOS: SUID binary discovery via sudo find (T1548.001)</description>
+    <mitre><id>T1548.001</id></mitre>
+    <group>caldera_discovery,macos</group>
+  </rule>
+
+  <rule id="100196" level="10">
+    <if_sid>100194</if_sid>
+    <regex type="pcre2">COMMAND=.*cat.*(shadow|master\.passwd|passwd)</regex>
+    <description>Caldera macOS: Credential file access via sudo (T1003.008)</description>
+    <mitre><id>T1003.008</id></mitre>
+    <group>caldera_credentials,macos</group>
+  </rule>
+
+  <rule id="100197" level="10">
+    <if_sid>100194</if_sid>
+    <regex type="pcre2">COMMAND=.*(tar|zip|gzip).*(/tmp|/var/tmp)</regex>
+    <description>Caldera macOS: Archive staging via sudo (T1560)</description>
+    <mitre><id>T1560</id></mitre>
+    <group>caldera_collection,macos</group>
+  </rule>
+
+  <rule id="100198" level="12">
+    <if_sid>1002</if_sid>
+    <regex type="pcre2">bash.*>/dev/tcp/|/dev/tcp/\d+\.\d+</regex>
+    <description>Caldera macOS: Reverse shell via /dev/tcp detected (T1071)</description>
+    <mitre><id>T1071</id></mitre>
+    <group>caldera_c2,macos</group>
+  </rule>
+
+  <rule id="100199" level="10">
+    <if_sid>1002</if_sid>
+    <regex type="pcre2">curl\s.*(ipinfo\.io|file\.io|pastebin|webhook|192\.168\.100)</regex>
+    <description>Caldera macOS: Suspicious curl C2 exfiltration (T1105)</description>
+    <mitre><id>T1105</id></mitre>
+    <group>caldera_exfil,macos</group>
+  </rule>
+
+  <rule id="100200" level="8">
+    <if_sid>1002</if_sid>
+    <regex type="pcre2">find\s+/\s+.*-perm\s+-?4000</regex>
+    <description>Caldera macOS: SUID binary discovery via find (T1548.001)</description>
+    <mitre><id>T1548.001</id></mitre>
+    <group>caldera_discovery,macos</group>
+  </rule>
+
+  <rule id="100201" level="10">
+    <if_sid>1002</if_sid>
+    <regex type="pcre2">launchctl\s+(load|enable|kickstart)</regex>
+    <description>Caldera macOS: Persistence via launchctl (T1543.001)</description>
+    <mitre><id>T1543.001</id></mitre>
+    <group>caldera_persistence,macos</group>
+  </rule>
+
+  <rule id="100202" level="12">
+    <if_sid>1002</if_sid>
+    <regex type="pcre2">spctl\s+--master-disable|spctl\s+--disable</regex>
+    <description>Caldera macOS: Gatekeeper disabled (T1553.001)</description>
+    <mitre><id>T1553.001</id></mitre>
+    <group>caldera_defense_evasion,macos</group>
+  </rule>
+
+  <rule id="100203" level="10">
+    <if_sid>1002</if_sid>
+    <regex type="pcre2">history\s+-c|rm\s+.*\.bash_history|truncate.*bash_history</regex>
+    <description>Caldera macOS: Bash history cleared (T1070.003)</description>
+    <mitre><id>T1070.003</id></mitre>
+    <group>caldera_defense_evasion,macos</group>
+  </rule>
+
+  <rule id="100204" level="12">
+    <if_sid>1002</if_sid>
+    <regex type="pcre2">osascript\s+-e|osascript\s+.*\.scpt</regex>
+    <description>Caldera macOS: AppleScript execution detected (T1059.002)</description>
+    <mitre><id>T1059.002</id></mitre>
+    <group>caldera_execution,macos</group>
+  </rule>
+
+  <rule id="100205" level="10">
+    <if_sid>1002</if_sid>
+    <regex type="pcre2">security\s+(dump-keychain|find-generic-password|find-internet-password)</regex>
+    <description>Caldera macOS: Keychain credential dump detected (T1555.001)</description>
+    <mitre><id>T1555.001</id></mitre>
+    <group>caldera_credentials,macos</group>
+  </rule>
+
+  <rule id="100206" level="10">
+    <if_sid>1002</if_sid>
+    <regex type="pcre2">dscl\s+.*-delete\s+/Users</regex>
+    <description>Caldera macOS: User deleted via dscl (T1531)</description>
+    <mitre><id>T1531</id></mitre>
+    <group>caldera_impact,macos</group>
+  </rule>
+
+  <rule id="100207" level="10">
+    <if_sid>1002</if_sid>
+    <regex type="pcre2">python3?\s+-c\s+|python3?\s+.*-c\s+["']</regex>
+    <description>Caldera macOS: Python in-memory execution detected (T1059.006)</description>
+    <mitre><id>T1059.006</id></mitre>
+    <group>caldera_execution,macos</group>
+  </rule>
+
+  <rule id="100208" level="8">
+    <if_sid>1002</if_sid>
+    <regex type="pcre2">defaults\s+write.*LoginHook|defaults\s+write.*LaunchAgents</regex>
+    <description>Caldera macOS: Persistence via defaults write (T1543.001)</description>
+    <mitre><id>T1543.001</id></mitre>
+    <group>caldera_persistence,macos</group>
+  </rule>
+
+  <rule id="100184" level="8">
+    <if_sid>60122</if_sid>
+    <description>Caldera Windows: Failed local logon attempt detected (possible brute force indicator)</description>
+    <mitre>
+      <id>T1110.001</id>
+    </mitre>
+    <group>authentication_failures,caldera_credentials</group>
+  </rule>
+
+  <rule id="100185" level="7">
+    <if_sid>60106</if_sid>
+    <description>Caldera Windows: Successful local logon following recent authentication failures</description>
+    <mitre>
+      <id>T1078</id>
+    </mitre>
+    <group>authentication_success,caldera_credentials</group>
+  </rule>
+
+  <rule id="100186" level="8">
+    <if_group>windows</if_group>
+    <field name="win.eventdata.commandLine" type="pcre2">(?i)dir.*\/s.*(\.config|\.key|password)</field>
+    <description>Caldera Windows: Discovery search for sensitive file types (configs, keys, credentials)</description>
+    <mitre>
+      <id>T1005</id>
+    </mitre>
+    <group>caldera_collection</group>
+  </rule>
+
+  <rule id="100187" level="9">
+    <if_group>windows</if_group>
+    <field name="win.eventdata.commandLine" type="pcre2">(?i)Compress-Archive.*(staged_archive|\.staged_data)</field>
+    <description>Caldera Windows: Archive creation of staged/collected data detected</description>
+    <mitre>
+      <id>T1560</id>
+    </mitre>
+    <group>caldera_collection</group>
+  </rule>
+
+  <rule id="100188" level="12">
+    <if_group>windows</if_group>
+    <field name="win.eventdata.commandLine">(?i)System.Net.Sockets.TCPClient</field>
+    <description>Caldera Windows: PowerShell TCP client connection attempt detected (possible C2 channel)</description>
+    <mitre>
+      <id>T1071</id>
+    </mitre>
+    <group>caldera_command_and_control</group>
+  </rule>
+
+  <rule id="100189" level="10">
+    <if_group>windows</if_group>
+    <field name="win.eventdata.commandLine">(?i)System.Net.Sockets.TcpListener</field>
+    <description>Caldera Windows: PowerShell TCP listener setup detected (possible C2 listener)</description>
+    <mitre>
+      <id>T1059.001</id>
+    </mitre>
+    <group>caldera_command_and_control</group>
+  </rule>
+
+  <rule id="100190" level="13">
+    <if_group>windows</if_group>
+    <field name="win.eventdata.commandLine">(?i)wevtutil cl Security</field>
+    <description>Caldera Windows: Security event log clear attempt detected (anti-forensic log clearing)</description>
+    <mitre>
+      <id>T1070.001</id>
+    </mitre>
+    <group>caldera_defense_evasion</group>
+  </rule>
+
+  <rule id="100191" level="12">
+    <if_group>windows</if_group>
+    <field name="win.eventdata.commandLine">(?i)Set-MpPreference -DisableRealtimeMonitoring</field>
+    <description>Caldera Windows: Attempt to disable Windows Defender real-time monitoring detected</description>
+    <mitre>
+      <id>T1562.001</id>
+    </mitre>
+    <group>caldera_defense_evasion</group>
+  </rule>
+
+  <rule id="100192" level="8">
+    <if_group>windows</if_group>
+    <field name="win.eventdata.commandLine" type="pcre2">(?i)Win32_Service.*PathName</field>
+    <description>Caldera Windows: Unquoted service path enumeration detected (privilege escalation reconnaissance)</description>
+    <mitre>
+      <id>T1574.009</id>
+    </mitre>
+    <group>caldera_discovery</group>
+  </rule>
+
+  <rule id="100193" level="11">
+    <if_group>windows</if_group>
+    <field name="win.eventdata.commandLine">(?i)LabTestSvc</field>
+    <description>Caldera Windows: Test service start attempt detected (unquoted path exploitation)</description>
+    <mitre>
+      <id>T1574.009</id>
+    </mitre>
+    <group>caldera_privilege_escalation</group>
+  </rule>
+</group>
+
+<!--
+  MITRE ATT&CK + Behavioral Rules for Caldera
+  Optimized for Wazuh 4.14.5 + Sysmon + Custom Auditd
+-->
+<group name="attack,mitre,caldera">
+  <!-- ==================== Linux Auditd Rules ==================== -->
+<rule id="100100" level="10">
+  <if_sid>80700</if_sid>
+  <field name="audit.key">shadow_access</field>
+  <description>Caldera Linux: /etc/shadow accessed (T1003.008)</description>
+  <mitre><id>T1003.008</id></mitre>
+  <group>caldera_credentials,linux</group>
+</rule>
+
+<rule id="100101" level="10">
+  <if_sid>80700</if_sid>
+  <field name="audit.key">ssh_key_access</field>
+  <description>Caldera Linux: SSH key directory accessed (T1552.004)</description>
+  <mitre><id>T1552.004</id></mitre>
+  <group>caldera_credentials,linux</group>
+</rule>
+
+<rule id="100102" level="6">
+  <if_sid>80700</if_sid>
+  <field name="audit.key">sudo_usage</field>
+  <description>Caldera Linux: Sudo executed (T1548.003)</description>
+  <mitre><id>T1548.003</id></mitre>
+  <group>caldera_privesc,linux</group>
+</rule>
+
+<rule id="100103" level="12">
+  <if_sid>80700</if_sid>
+  <field name="audit.key">sudoers_change</field>
+  <description>Caldera Linux: Sudoers file modified (T1548.003)</description>
+  <mitre><id>T1548.003</id></mitre>
+  <group>caldera_privesc,linux</group>
+</rule>
+
+<rule id="100104" level="10">
+  <if_sid>80700</if_sid>
+  <field name="audit.key">cron_change</field>
+  <description>Caldera Linux: Cron file modified (T1053.003)</description>
+  <mitre><id>T1053.003</id></mitre>
+  <group>caldera_persistence,linux</group>
+</rule>
+
+<rule id="100105" level="10">
+  <if_sid>80700</if_sid>
+  <field name="audit.key">systemd_change</field>
+  <description>Caldera Linux: Systemd service modified (T1543.002)</description>
+  <mitre><id>T1543.002</id></mitre>
+  <group>caldera_persistence,linux</group>
+</rule>
+
+<rule id="100106" level="10">
+  <if_sid>80700</if_sid>
+  <field name="audit.key">bashrc_change</field>
+  <description>Caldera Linux: Bashrc modified (T1546.004)</description>
+  <mitre><id>T1546.004</id></mitre>
+  <group>caldera_persistence,linux</group>
+</rule>
+
+<rule id="100107" level="10">
+  <if_sid>80700</if_sid>
+  <field name="audit.key">download_tool</field>
+  <description>Caldera Linux: Download tool executed curl/wget (T1105)</description>
+  <mitre><id>T1105</id></mitre>
+  <group>caldera_execution,linux</group>
+</rule>
+
+<rule id="100108" level="10">
+  <if_sid>80700</if_sid>
+  <field name="audit.key">tmp_activity</field>
+  <description>Caldera Linux: Suspicious activity in /tmp (T1059)</description>
+  <mitre><id>T1059</id></mitre>
+  <group>caldera_execution,linux</group>
+</rule>
+
+<rule id="100109" level="10">
+  <if_sid>80700</if_sid>
+  <field name="audit.key">encoding_tool</field>
+  <description>Caldera Linux: Base64 encoding tool executed (T1027)</description>
+  <mitre><id>T1027</id></mitre>
+  <group>caldera_evasion,linux</group>
+</rule>
+
+<rule id="100110" level="10">
+  <if_sid>80700</if_sid>
+  <field name="audit.key">ssh_use</field>
+  <description>Caldera Linux: SSH binary executed (T1021.004)</description>
+  <mitre><id>T1021.004</id></mitre>
+  <group>caldera_lateral,linux</group>
+</rule>
+
+  <!-- ==================== Windows Rules ==================== -->
+  <rule id="100111" level="6">
+    <if_group>sysmon</if_group>
+    <field name="win.eventdata.commandLine" type="pcre2">(?i)systeminfo</field>
+    <description>Caldera Windows: System information discovery (T1082)</description>
+    <mitre><id>T1082</id></mitre>
+    <group>caldera_discovery,windows</group>
+  </rule>
+  <rule id="100112" level="6">
+    <if_group>sysmon</if_group>
+    <field name="win.eventdata.commandLine" type="pcre2">(?i)tasklist</field>
+    <description>Caldera Windows: Process discovery (T1057)</description>
+    <mitre><id>T1057</id></mitre>
+    <group>caldera_discovery,windows</group>
+  </rule>
+  <rule id="100113" level="6">
+    <if_group>sysmon</if_group>
+    <field name="win.eventdata.commandLine" type="pcre2">(?i)net user</field>
+    <description>Caldera Windows: User enumeration (T1087.001)</description>
+    <mitre><id>T1087.001</id></mitre>
+    <group>caldera_discovery,windows</group>
+  </rule>
+  <rule id="100114" level="6">
+    <if_group>sysmon</if_group>
+    <field name="win.eventdata.commandLine" type="pcre2">(?i)reg query</field>
+    <description>Caldera Windows: Registry query (T1012)</description>
+    <mitre><id>T1012</id></mitre>
+    <group>caldera_discovery,windows</group>
+  </rule>
+  <rule id="100115" level="6">
+    <if_group>sysmon</if_group>
+    <field name="win.eventdata.commandLine" type="pcre2">(?i)Get-MpPreference</field>
+    <description>Caldera Windows: Security software discovery (T1518.001)</description>
+    <mitre><id>T1518.001</id></mitre>
+    <group>caldera_discovery,windows</group>
+  </rule>
+  <rule id="100116" level="12">
+    <if_group>sysmon</if_group>
+    <field name="win.eventdata.commandLine" type="pcre2">(?i)powershell.*-enc</field>
+    <description>Caldera Windows: PowerShell encoded command (T1059.001)</description>
+    <mitre><id>T1059.001</id></mitre>
+    <group>caldera_execution,windows</group>
+  </rule>
+  <rule id="100117" level="10">
+    <if_group>sysmon</if_group>
+    <field name="win.eventdata.commandLine" type="pcre2">(?i)bitsadmin</field>
+    <description>Caldera Windows: BITSAdmin executed (T1197)</description>
+    <mitre><id>T1197</id></mitre>
+    <group>caldera_execution,windows</group>
+  </rule>
+  <rule id="100118" level="12">
+    <if_group>sysmon</if_group>
+    <field name="win.eventdata.commandLine" type="pcre2">(?i)wmic.*process.*create</field>
+    <description>Caldera Windows: WMI process execution (T1047)</description>
+    <mitre><id>T1047</id></mitre>
+    <group>caldera_execution,windows</group>
+  </rule>
+  <rule id="100119" level="10">
+    <if_group>sysmon</if_group>
+    <field name="win.eventdata.commandLine" type="pcre2">(?i)DownloadFile|Invoke-WebRequest</field>
+    <description>Caldera Windows: File download via PowerShell (T1105)</description>
+    <mitre><id>T1105</id></mitre>
+    <group>caldera_c2,windows</group>
+  </rule>
+  <rule id="100120" level="15">
+    <if_group>sysmon</if_group>
+    <field name="win.eventdata.targetImage" type="pcre2">(?i)lsass\.exe</field>
+    <field name="win.system.eventID">^10$</field>
+    <description>Caldera Windows: LSASS memory access (T1003.001)</description>
+    <mitre><id>T1003.001</id></mitre>
+    <group>caldera_credentials,windows</group>
+  </rule>
+  <rule id="100121" level="14">
+    <if_group>sysmon</if_group>
+    <field name="win.eventdata.commandLine" type="pcre2">(?i)mimikatz</field>
+    <description>Caldera Windows: Mimikatz detected (T1003.001)</description>
+    <mitre><id>T1003.001</id></mitre>
+    <group>caldera_credentials,windows</group>
+  </rule>
+  <rule id="100122" level="12">
+    <if_group>windows</if_group>
+    <field name="win.system.eventID">^4672$</field>
+    <description>Caldera Windows: Special privileges assigned (T1134)</description>
+    <mitre><id>T1134</id></mitre>
+    <group>caldera_privesc,windows</group>
+  </rule>
+  <rule id="100123" level="14">
+    <if_group>sysmon</if_group>
+    <field name="win.eventdata.commandLine" type="pcre2">(?i)fodhelper</field>
+    <description>Caldera Windows: UAC bypass via fodhelper (T1548.002)</description>
+    <mitre><id>T1548.002</id></mitre>
+    <group>caldera_privesc,windows</group>
+  </rule>
+  <rule id="100124" level="12">
+    <if_group>sysmon</if_group>
+    <field name="win.system.eventID">^13$</field>
+    <field name="win.eventdata.targetObject" type="pcre2">(?i)CurrentVersion\\Run</field>
+    <description>Caldera Windows: Registry Run key modified (T1547.001)</description>
+    <mitre><id>T1547.001</id></mitre>
+    <group>caldera_persistence,windows</group>
+  </rule>
+  <rule id="100125" level="12">
+    <if_group>windows</if_group>
+    <field name="win.system.eventID">^4698$</field>
+    <description>Caldera Windows: Scheduled task created (T1053.005)</description>
+    <mitre><id>T1053.005</id></mitre>
+    <group>caldera_persistence,windows</group>
+  </rule>
+  <rule id="100126" level="12">
+    <if_group>windows</if_group>
+    <field name="win.system.eventID">^4720$</field>
+    <description>Caldera Windows: New user account created (T1136.001)</description>
+    <mitre><id>T1136.001</id></mitre>
+    <group>caldera_persistence,windows</group>
+  </rule>
+  <rule id="100127" level="14">
+    <if_group>sysmon</if_group>
+    <field name="win.eventdata.commandLine" type="pcre2">(?i)DisableRealtimeMonitoring</field>
+    <description>Caldera Windows: Windows Defender disabled (T1562.001)</description>
+    <mitre><id>T1562.001</id></mitre>
+    <group>caldera_evasion,windows</group>
+  </rule>
+  <rule id="100128" level="14">
+    <if_group>windows</if_group>
+    <field name="win.system.eventID">^1102$</field>
+    <description>Caldera Windows: Security Event Log cleared (T1070.001)</description>
+    <mitre><id>T1070.001</id></mitre>
+    <group>caldera_evasion,windows</group>
+  </rule>
+  <rule id="100129" level="13">
+    <if_group>sysmon</if_group>
+    <field name="win.eventdata.commandLine" type="pcre2">(?i)wevtutil.*cl</field>
+    <description>Caldera Windows: Event log cleared via wevtutil (T1562.002)</description>
+    <mitre><id>T1562.002</id></mitre>
+    <group>caldera_evasion,windows</group>
+  </rule>
+  <!-- ==================== macOS Rules ==================== -->
+  <rule id="100130" level="8">
+    <if_sid>5716</if_sid>
+    <description>Caldera macOS: SSH brute force attempt (T1110.004)</description>
+    <mitre><id>T1110.004</id></mitre>
+    <group>caldera_credentials,macos</group>
+  </rule>
+  <rule id="100131" level="14">
+    <if_group>syslog</if_group>
+    <field name="full_log" type="pcre2">(?i)security dump-keychain</field>
+    <description>Caldera macOS: Keychain dump attempt (T1555.001)</description>
+    <mitre><id>T1555.001</id></mitre>
+    <group>caldera_credentials,macos</group>
+  </rule>
+  <rule id="100132" level="12">
+    <if_group>syslog</if_group>
+    <field name="full_log" type="pcre2">(?i)launchctl (load|bootstrap)</field>
+    <description>Caldera macOS: launchctl loading persistence (T1543.001)</description>
+    <mitre><id>T1543.001</id></mitre>
+    <group>caldera_persistence,macos</group>
+  </rule>
+  <rule id="100133" level="13">
+    <if_group>syslog</if_group>
+    <field name="full_log" type="pcre2">(?i)spctl --master-disable</field>
+    <description>Caldera macOS: Gatekeeper disabled (T1562.001)</description>
+    <mitre><id>T1562.001</id></mitre>
+    <group>caldera_evasion,macos</group>
+  </rule>
+
+  <!-- Behavioral Correlation Rules -->
+  <rule id="100140" level="15" frequency="3" timeframe="300">
+    <if_matched_group>caldera_discovery</if_matched_group>
+    <same_field>agent.name</same_field>
+    <description>Caldera Behavioral: Multiple discovery techniques on same host</description>
+    <group>attack_chain,behavioral</group>
+  </rule>
+
+  <rule id="100141" level="15" frequency="3" timeframe="300">
+    <if_matched_group>caldera_credentials</if_matched_group>
+    <same_field>agent.name</same_field>
+    <description>Caldera Behavioral: Multiple credential access attempts on same host</description>
+    <group>attack_chain,behavioral</group>
+  </rule>
+
+  <rule id="100142" level="15" frequency="3" timeframe="300">
+    <if_matched_group>caldera_persistence</if_matched_group>
+    <same_field>agent.name</same_field>
+    <description>Caldera Behavioral: Multiple persistence mechanisms on same host</description>
+    <group>attack_chain,behavioral</group>
+  </rule>
+</group>
