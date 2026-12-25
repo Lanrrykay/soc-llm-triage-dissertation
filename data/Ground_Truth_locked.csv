@@ -1,0 +1,197 @@
+Alert_ID,Platform,Split,Researcher,Expert1,Ground_Truth,Rationale,disagree,resolved_to,gap_row
+1783002761.33518,Linux,evaluation,Not Interesting,Interesting,Not Interesting,Conservative rule: pre-operation curl executed 13 minutes before CALDERA started (15:45:09). No CALDERA ability at this time. Expert 1 disagreement noted but evidence insufficient.,True,researcher,False
+1783002799.33542,Linux,evaluation,Not Interesting,Not Interesting,Not Interesting,Researcher and Expert 1 agree.,False,,False
+1783002859.33558,Linux,evaluation,Not Interesting,Not Interesting,Not Interesting,Researcher and Expert 1 agree.,False,,False
+1783002883.33575,Linux,evaluation,Not Interesting,Not Interesting,Not Interesting,Researcher and Expert 1 agree.,False,,False
+1783002883.3358,Linux,fewshot_heldout,Not Interesting,Not Interesting,Not Interesting,Researcher and Expert 1 agree.,False,,False
+1783002883.33585,Linux,evaluation,Not Interesting,Not Interesting,Not Interesting,Researcher and Expert 1 agree.,False,,False
+1783002917.33621,Linux,evaluation,Not Interesting,Not Interesting,Not Interesting,Researcher and Expert 1 agree.,False,,False
+1783002917.33626,Linux,evaluation,Not Interesting,Not Interesting,Not Interesting,Researcher and Expert 1 agree.,False,,False
+1783002917.33632,Linux,evaluation,Not Interesting,Not Interesting,Not Interesting,Researcher and Expert 1 agree.,False,,False
+1783002925.33636,Linux,evaluation,Not Interesting,Not Interesting,Not Interesting,Researcher and Expert 1 agree.,False,,False
+1783003537.43812,Linux,evaluation,Interesting,Not Interesting,Interesting,CALDERA correlation confirmed by timestamp and command evidence. Researcher verdict retained despite Expert 1 disagreement.,True,researcher,False
+1783003537.43955,Linux,evaluation,Not Interesting,Not Interesting,Not Interesting,Researcher and Expert 1 agree.,False,,False
+1783003540.44019,Linux,evaluation,Interesting,Not Interesting,Interesting,CALDERA correlation confirmed by timestamp and command evidence. Researcher verdict retained despite Expert 1 disagreement.,True,researcher,False
+1783003540.44024,Linux,evaluation,Interesting,Not Interesting,Interesting,CALDERA correlation confirmed by timestamp and command evidence. Researcher verdict retained despite Expert 1 disagreement.,True,researcher,False
+1783003540.44029,Linux,evaluation,Interesting,Not Interesting,Not Interesting,Conservative rule: PAM session close is a generic system event fired for all sudo sessions including benign ones. Expert 1 classification accepted.,True,expert,False
+1783003590.441,Linux,evaluation,Interesting,Not Interesting,Interesting,CALDERA correlation confirmed by timestamp and command evidence. Researcher verdict retained despite Expert 1 disagreement.,True,researcher,False
+1783003638.44116,Linux,fewshot_heldout,Interesting,Interesting,Interesting,Researcher and Expert 1 agree.,False,,False
+1783003638.44136,Linux,evaluation,Interesting,Not Interesting,Interesting,CALDERA correlation confirmed by timestamp and command evidence. Researcher verdict retained despite Expert 1 disagreement.,True,researcher,False
+1783003794.49326,Linux,evaluation,Not Interesting,Not Interesting,Not Interesting,Researcher and Expert 1 agree.,False,,False
+1783003896.49332,Linux,evaluation,Not Interesting,Not Interesting,Not Interesting,Researcher and Expert 1 agree.,False,,False
+1783003902.49336,Linux,evaluation,Not Interesting,Not Interesting,Not Interesting,Researcher and Expert 1 agree.,False,,False
+1783003902.49795,Linux,evaluation,Not Interesting,Not Interesting,Not Interesting,Researcher and Expert 1 agree.,False,,False
+1783003902.49825,Linux,evaluation,Not Interesting,Not Interesting,Not Interesting,Researcher and Expert 1 agree.,False,,False
+1783003902.5035,Linux,evaluation,Not Interesting,Not Interesting,Not Interesting,Researcher and Expert 1 agree.,False,,False
+1783003902.50354,Linux,evaluation,Not Interesting,Not Interesting,Not Interesting,Researcher and Expert 1 agree.,False,,False
+1783003902.50368,Linux,evaluation,Not Interesting,Not Interesting,Not Interesting,Researcher and Expert 1 agree.,False,,False
+1783003922.50386,Linux,evaluation,Not Interesting,Not Interesting,Not Interesting,Researcher and Expert 1 agree.,False,,False
+1783003974.50424,Linux,evaluation,Interesting,Not Interesting,Interesting,CALDERA correlation confirmed by timestamp and command evidence. Researcher verdict retained despite Expert 1 disagreement.,True,researcher,False
+1783003974.50449,Linux,evaluation,Interesting,Not Interesting,Interesting,CALDERA correlation confirmed by timestamp and command evidence. Researcher verdict retained despite Expert 1 disagreement.,True,researcher,False
+1783004115.50458,Linux,evaluation,Interesting,Interesting,Interesting,Researcher and Expert 1 agree.,False,,False
+1783004161.50478,Linux,evaluation,Interesting,Not Interesting,Interesting,CALDERA correlation confirmed by timestamp and command evidence. Researcher verdict retained despite Expert 1 disagreement.,True,researcher,False
+1783004240.5052,Linux,evaluation,Interesting,Interesting,Interesting,Researcher and Expert 1 agree.,False,,False
+1783004293.50543,Linux,evaluation,Interesting,Interesting,Interesting,Researcher and Expert 1 agree.,False,,False
+1783004335.50567,Linux,evaluation,Interesting,Not Interesting,Interesting,CALDERA correlation confirmed by timestamp and command evidence. Researcher verdict retained despite Expert 1 disagreement.,True,researcher,True
+1783004335.50623,Linux,evaluation,Interesting,Interesting,Interesting,Researcher and Expert 1 agree.,False,,False
+1783004335.50586,Linux,evaluation,Interesting,Interesting,Interesting,Researcher and Expert 1 agree.,False,,False
+1783004335.50604,Linux,evaluation,Interesting,Interesting,Interesting,Researcher and Expert 1 agree.,False,,False
+1783004415.50642,Linux,evaluation,Interesting,Not Interesting,Interesting,CALDERA correlation confirmed by timestamp and command evidence. Researcher verdict retained despite Expert 1 disagreement.,True,researcher,False
+1783004415.50646,Linux,fewshot_heldout,Interesting,Not Interesting,Interesting,CALDERA correlation confirmed by timestamp and command evidence. Researcher verdict retained despite Expert 1 disagreement.,True,researcher,False
+1783004415.50651,Linux,evaluation,Interesting,Not Interesting,Not Interesting,Conservative rule: PAM session close is a generic system event fired for all sudo sessions including benign ones. Expert 1 classification accepted.,True,expert,False
+1783004454.50655,Linux,evaluation,Interesting,Interesting,Interesting,Researcher and Expert 1 agree.,False,,False
+1783004569.5067,Linux,evaluation,Interesting,Interesting,Interesting,Researcher and Expert 1 agree.,False,,False
+1783004570.5069,Linux,evaluation,Interesting,Not Interesting,Interesting,CALDERA correlation confirmed by timestamp and command evidence. Researcher verdict retained despite Expert 1 disagreement.,True,researcher,False
+1783004632.5072,Linux,evaluation,Interesting,Interesting,Interesting,Researcher and Expert 1 agree.,False,,False
+1783004729.50743,Linux,evaluation,Interesting,Interesting,Interesting,Researcher and Expert 1 agree.,False,,False
+1783004729.50765,Linux,evaluation,Interesting,Not Interesting,Interesting,CALDERA correlation confirmed by timestamp and command evidence. Researcher verdict retained despite Expert 1 disagreement.,True,researcher,False
+1783004729.50782,Linux,evaluation,Interesting,Not Interesting,Interesting,CALDERA correlation confirmed by timestamp and command evidence. Researcher verdict retained despite Expert 1 disagreement.,True,researcher,False
+1783004865.50846,Linux,evaluation,Interesting,Not Interesting,Interesting,CALDERA correlation confirmed by timestamp and command evidence. Researcher verdict retained despite Expert 1 disagreement.,True,researcher,False
+1783004865.50856,Linux,evaluation,Interesting,Not Interesting,Not Interesting,Conservative rule: PAM session close is a generic system event fired for all sudo sessions including benign ones. Expert 1 classification accepted.,True,expert,False
+1783004951.50868,Linux,evaluation,Interesting,Interesting,Interesting,Researcher and Expert 1 agree.,False,,False
+1783004951.50889,Linux,evaluation,Interesting,Not Interesting,Interesting,CALDERA correlation confirmed by timestamp and command evidence. Researcher verdict retained despite Expert 1 disagreement.,True,researcher,False
+1783004951.50903,Linux,evaluation,Interesting,Not Interesting,Interesting,CALDERA correlation confirmed by timestamp and command evidence. Researcher verdict retained despite Expert 1 disagreement.,True,researcher,False
+1783005013.50936,Linux,evaluation,Interesting,Not Interesting,Interesting,CALDERA correlation confirmed by timestamp and command evidence. Researcher verdict retained despite Expert 1 disagreement.,True,researcher,False
+1783005013.50912,Linux,evaluation,Interesting,Interesting,Interesting,Researcher and Expert 1 agree.,False,,False
+1783005117.50952,Linux,evaluation,Interesting,Interesting,Interesting,Researcher and Expert 1 agree.,False,,False
+1783005243.50974,Linux,evaluation,Interesting,Interesting,Interesting,Researcher and Expert 1 agree.,False,,False
+1783005359.50994,Linux,evaluation,Interesting,Not Interesting,Interesting,CALDERA correlation confirmed by timestamp and command evidence. Researcher verdict retained despite Expert 1 disagreement.,True,researcher,False
+1783005407.51011,Linux,evaluation,Interesting,Interesting,Interesting,Researcher and Expert 1 agree.,False,,False
+1783005407.51214,Linux,evaluation,Interesting,Not Interesting,Interesting,CALDERA correlation confirmed by timestamp and command evidence. Researcher verdict retained despite Expert 1 disagreement.,True,researcher,False
+1783005407.51276,Linux,evaluation,Interesting,Interesting,Interesting,Researcher and Expert 1 agree.,False,,False
+1783005503.51329,Linux,evaluation,Interesting,Not Interesting,Interesting,CALDERA correlation confirmed by timestamp and command evidence. Researcher verdict retained despite Expert 1 disagreement.,True,researcher,False
+1783005503.51354,Linux,evaluation,Interesting,Not Interesting,Interesting,CALDERA correlation confirmed by timestamp and command evidence. Researcher verdict retained despite Expert 1 disagreement.,True,researcher,False
+1783005503.51359,Linux,evaluation,Interesting,Not Interesting,Interesting,CALDERA correlation confirmed by timestamp and command evidence. Researcher verdict retained despite Expert 1 disagreement.,True,researcher,False
+1783005503.51364,Linux,evaluation,Interesting,Not Interesting,Not Interesting,Conservative rule: PAM session close is a generic system event fired for all sudo sessions including benign ones. Expert 1 classification accepted.,True,expert,False
+1783006238.51384,Linux,evaluation,Not Interesting,Not Interesting,Not Interesting,Researcher and Expert 1 agree.,False,,False
+1783006238.51394,Linux,evaluation,Not Interesting,Not Interesting,Not Interesting,Researcher and Expert 1 agree.,False,,False
+1783006286.51402,Linux,evaluation,Not Interesting,Not Interesting,Not Interesting,Researcher and Expert 1 agree.,False,,False
+1782987039.64473,Linux,evaluation,Not Interesting,Not Interesting,Not Interesting,Researcher and Expert 1 agree.,False,,False
+1782987041.64781,Linux,fewshot_heldout,Not Interesting,Not Interesting,Not Interesting,Researcher and Expert 1 agree.,False,,True
+1782985400.23539,Linux,evaluation,Not Interesting,Not Interesting,Not Interesting,Researcher and Expert 1 agree.,False,,False
+1782985412.428,Linux,evaluation,Not Interesting,Not Interesting,Not Interesting,Researcher and Expert 1 agree.,False,,True
+1782985403.36971,Linux,evaluation,Not Interesting,Not Interesting,Not Interesting,Researcher and Expert 1 agree.,False,,False
+1782987732.93854,Linux,evaluation,Not Interesting,Not Interesting,Not Interesting,Researcher and Expert 1 agree.,False,,False
+1782987493.83081,Linux,evaluation,Not Interesting,Not Interesting,Not Interesting,Researcher and Expert 1 agree.,False,,True
+1782994778.313,Linux,evaluation,Not Interesting,Not Interesting,Not Interesting,Researcher and Expert 1 agree.,False,,False
+1782995300.31466,Linux,evaluation,Not Interesting,Not Interesting,Not Interesting,Researcher and Expert 1 agree.,False,,False
+1782994792.31314,Linux,evaluation,Not Interesting,Not Interesting,Not Interesting,Researcher and Expert 1 agree.,False,,False
+1782997829.32217,Linux,evaluation,Not Interesting,Not Interesting,Not Interesting,Researcher and Expert 1 agree.,False,,False
+1782998665.32289,Linux,evaluation,Not Interesting,Not Interesting,Not Interesting,Researcher and Expert 1 agree.,False,,False
+1782995264.31376,Linux,evaluation,Not Interesting,Not Interesting,Not Interesting,Researcher and Expert 1 agree.,False,,False
+1782995314.31484,Linux,evaluation,Not Interesting,Not Interesting,Not Interesting,Researcher and Expert 1 agree.,False,,False
+1782997002.32085,Linux,evaluation,Not Interesting,Not Interesting,Not Interesting,Researcher and Expert 1 agree.,False,,False
+1782997763.32188,Linux,evaluation,Not Interesting,Not Interesting,Not Interesting,Researcher and Expert 1 agree.,False,,False
+1782997785.32202,Linux,evaluation,Not Interesting,Not Interesting,Not Interesting,Researcher and Expert 1 agree.,False,,False
+1782998543.32261,Linux,evaluation,Not Interesting,Not Interesting,Not Interesting,Researcher and Expert 1 agree.,False,,False
+1782998543.32275,Linux,evaluation,Not Interesting,Not Interesting,Not Interesting,Researcher and Expert 1 agree.,False,,False
+1782998519.32246,Linux,evaluation,Not Interesting,Not Interesting,Not Interesting,Researcher and Expert 1 agree.,False,,False
+1782998477.32231,Linux,evaluation,Not Interesting,Not Interesting,Not Interesting,Researcher and Expert 1 agree.,False,,False
+1782987132.68336,Linux,evaluation,Not Interesting,Not Interesting,Not Interesting,Researcher and Expert 1 agree.,False,,False
+1782987852.9962,Linux,evaluation,Not Interesting,Not Interesting,Not Interesting,Researcher and Expert 1 agree.,False,,False
+1782985402.33444,Linux,evaluation,Not Interesting,Not Interesting,Not Interesting,Researcher and Expert 1 agree.,False,,False
+1782987060.65773,Linux,evaluation,Not Interesting,Not Interesting,Not Interesting,Researcher and Expert 1 agree.,False,,False
+1782994664.31023,Linux,evaluation,Not Interesting,Not Interesting,Not Interesting,Researcher and Expert 1 agree.,False,,False
+1782994778.31305,Linux,evaluation,Not Interesting,Not Interesting,Not Interesting,Researcher and Expert 1 agree.,False,,False
+1783006633.51598,Linux,evaluation,Not Interesting,Not Interesting,Not Interesting,Researcher and Expert 1 agree.,False,,False
+1783006633.52398,Linux,evaluation,Not Interesting,Not Interesting,Not Interesting,Researcher and Expert 1 agree.,False,,False
+1783006633.51696,Linux,evaluation,Not Interesting,Not Interesting,Not Interesting,Researcher and Expert 1 agree.,False,,False
+1783006634.52716,Linux,evaluation,Not Interesting,Not Interesting,Not Interesting,Researcher and Expert 1 agree.,False,,False
+1783006632.51454,Linux,evaluation,Not Interesting,Not Interesting,Not Interesting,Researcher and Expert 1 agree.,False,,False
+1783006634.52712,Linux,evaluation,Not Interesting,Not Interesting,Not Interesting,Researcher and Expert 1 agree.,False,,False
+1783006632.51445,Linux,evaluation,Not Interesting,Not Interesting,Not Interesting,Researcher and Expert 1 agree.,False,,False
+1783006635.52721,Linux,evaluation,Not Interesting,Not Interesting,Not Interesting,Researcher and Expert 1 agree.,False,,False
+1783011605.54206,Linux,evaluation,Not Interesting,Not Interesting,Not Interesting,Researcher and Expert 1 agree.,False,,False
+1782985406.39102,Windows,evaluation,Not Interesting,Not Interesting,Not Interesting,Researcher and Expert 1 agree.,False,,False
+1782985406.41749,Windows,evaluation,Not Interesting,Not Interesting,Not Interesting,Researcher and Expert 1 agree.,False,,False
+1782985837.48685,Windows,evaluation,Not Interesting,Not Interesting,Not Interesting,Researcher and Expert 1 agree.,False,,False
+1782987000.63475,Windows,evaluation,Not Interesting,Not Interesting,Not Interesting,Researcher and Expert 1 agree.,False,,False
+1782987676.91593,Windows,evaluation,Interesting,Not Interesting,Not Interesting,Conservative rule: Special Privileges (EventID 4672) is generic Windows event for all SYSTEM process launches. Insufficient process context to confirm CALDERA origin. Expert 1 classification accepted.,True,expert,False
+1782988043.10262,Windows,evaluation,Not Interesting,Not Interesting,Not Interesting,Researcher and Expert 1 agree.,False,,False
+1782988272.10464,Windows,evaluation,Not Interesting,Interesting,Interesting,Revised to Interesting: net.exe/net1.exe account enumeration at 11:31 BST. CALDERA agent active (Special Privileges at 11:21). Account enumeration is T1087.001. Expert 1 and evidence support Interesting.,True,expert,False
+1782988272.10519,Windows,evaluation,Not Interesting,Interesting,Interesting,Revised to Interesting: net.exe/net1.exe account enumeration at 11:31 BST. CALDERA agent active (Special Privileges at 11:21). Account enumeration is T1087.001. Expert 1 and evidence support Interesting.,True,expert,False
+1782988293.10576,Windows,evaluation,Not Interesting,Interesting,Interesting,Revised to Interesting: net.exe/net1.exe account enumeration at 11:31 BST. CALDERA agent active (Special Privileges at 11:21). Account enumeration is T1087.001. Expert 1 and evidence support Interesting.,True,expert,False
+1782988293.10635,Windows,evaluation,Not Interesting,Interesting,Interesting,Revised to Interesting: net.exe/net1.exe account enumeration at 11:31 BST. CALDERA agent active (Special Privileges at 11:21). Account enumeration is T1087.001. Expert 1 and evidence support Interesting.,True,expert,False
+1782988452.10723,Windows,fewshot_heldout,Not Interesting,Not Interesting,Not Interesting,Researcher and Expert 1 agree.,False,,False
+1782988462.10836,Windows,evaluation,Not Interesting,Not Interesting,Not Interesting,Researcher and Expert 1 agree.,False,,False
+1782988632.11359,Windows,fewshot_heldout,Not Interesting,Not Interesting,Not Interesting,Researcher and Expert 1 agree.,False,,False
+1782988835.11377,Windows,evaluation,Interesting,Interesting,Interesting,Researcher and Expert 1 agree.,False,,False
+1782988837.11436,Windows,evaluation,Interesting,Not Interesting,Not Interesting,Conservative rule: Special Privileges (EventID 4672) is generic Windows event for all SYSTEM process launches. Insufficient process context to confirm CALDERA origin. Expert 1 classification accepted.,True,expert,False
+1782989167.11883,Windows,evaluation,Not Interesting,Not Interesting,Not Interesting,Researcher and Expert 1 agree.,False,,False
+1782989167.11896,Windows,evaluation,Not Interesting,Not Interesting,Not Interesting,Researcher and Expert 1 agree.,False,,False
+1782989167.11909,Windows,evaluation,Not Interesting,Not Interesting,Not Interesting,Researcher and Expert 1 agree.,False,,False
+1782989167.11933,Windows,evaluation,Not Interesting,Not Interesting,Not Interesting,Researcher and Expert 1 agree.,False,,False
+1782989167.11945,Windows,evaluation,Not Interesting,Not Interesting,Not Interesting,Researcher and Expert 1 agree.,False,,False
+1782989172.12038,Windows,evaluation,Not Interesting,Not Interesting,Not Interesting,Researcher and Expert 1 agree.,False,,False
+1782989302.12805,Windows,evaluation,Interesting,Interesting,Interesting,Researcher and Expert 1 agree.,False,,False
+1782989302.12871,Windows,evaluation,Interesting,Not Interesting,Not Interesting,Conservative rule: PSScriptPolicyTest files are generic PowerShell execution artefacts. Expert 1 classification accepted.,True,expert,False
+1782989304.13017,Windows,evaluation,Interesting,Interesting,Interesting,Researcher and Expert 1 agree.,False,,False
+1782989304.13081,Windows,evaluation,Interesting,Interesting,Interesting,Researcher and Expert 1 agree.,False,,False
+1782989388.13164,Windows,evaluation,Interesting,Interesting,Interesting,Researcher and Expert 1 agree.,False,,False
+1782989388.13238,Windows,evaluation,Interesting,Interesting,Interesting,Researcher and Expert 1 agree.,False,,False
+1782989389.13818,Windows,evaluation,Interesting,Interesting,Interesting,Researcher and Expert 1 agree.,False,,False
+1782989432.13962,Windows,evaluation,Interesting,Interesting,Interesting,Researcher and Expert 1 agree.,False,,False
+1782989495.14074,Windows,evaluation,Interesting,Interesting,Interesting,Researcher and Expert 1 agree.,False,,False
+1782989521.14207,Windows,evaluation,Interesting,Not Interesting,Not Interesting,Conservative rule: Special Privileges (EventID 4672) is generic Windows event for all SYSTEM process launches. Insufficient process context to confirm CALDERA origin. Expert 1 classification accepted.,True,expert,False
+1782989543.1424,Windows,evaluation,Interesting,Not Interesting,Not Interesting,Conservative rule: PSScriptPolicyTest files are generic PowerShell execution artefacts. Expert 1 classification accepted.,True,expert,False
+1782989630.14296,Windows,evaluation,Interesting,Interesting,Interesting,Researcher and Expert 1 agree.,False,,False
+1782989714.14419,Windows,evaluation,Interesting,Interesting,Interesting,Researcher and Expert 1 agree.,False,,False
+1782989714.14488,Windows,evaluation,Interesting,Not Interesting,Not Interesting,Conservative rule: PSScriptPolicyTest files are generic PowerShell execution artefacts. Expert 1 classification accepted.,True,expert,False
+1782989714.14516,Windows,evaluation,Interesting,Interesting,Interesting,Researcher and Expert 1 agree.,False,,False
+1782989768.14645,Windows,evaluation,Interesting,Interesting,Interesting,Researcher and Expert 1 agree.,False,,False
+1782989769.14759,Windows,evaluation,Interesting,Not Interesting,Not Interesting,Conservative rule: file created by Windows Defender (MsMpEng.exe) is a system process response. Expert 1 classification accepted.,True,expert,False
+1782989801.15043,Windows,evaluation,Interesting,Not Interesting,Not Interesting,Conservative rule: Special Privileges (EventID 4672) is generic Windows event for all SYSTEM process launches. Insufficient process context to confirm CALDERA origin. Expert 1 classification accepted.,True,expert,False
+1782989830.15108,Windows,evaluation,Interesting,Interesting,Interesting,Researcher and Expert 1 agree.,False,,False
+1782989866.15232,Windows,evaluation,Interesting,Interesting,Interesting,Researcher and Expert 1 agree.,False,,False
+1782989866.16435,Windows,fewshot_heldout,Interesting,Interesting,Interesting,Researcher and Expert 1 agree.,False,,False
+1782989919.18156,Windows,evaluation,Interesting,Not Interesting,Interesting,"PowerShell history deletion is a direct anti-forensic action. CALDERA ability ""Clear Powershell History"" confirmed.",True,researcher,False
+1782989919.18217,Windows,evaluation,Interesting,Not Interesting,Not Interesting,Conservative rule: PSScriptPolicyTest files are generic PowerShell execution artefacts. Expert 1 classification accepted.,True,expert,False
+1782989964.18246,Windows,evaluation,Interesting,Interesting,Interesting,Researcher and Expert 1 agree.,False,,False
+1782989964.18308,Windows,evaluation,Interesting,Interesting,Interesting,Researcher and Expert 1 agree.,False,,False
+1782990000.18397,Windows,evaluation,Interesting,Interesting,Interesting,Researcher and Expert 1 agree.,False,,True
+1782990036.18478,Windows,evaluation,Interesting,Interesting,Interesting,Researcher and Expert 1 agree.,False,,False
+1782990171.19306,Windows,evaluation,Interesting,Interesting,Interesting,Researcher and Expert 1 agree.,False,,True
+1782990250.19395,Windows,evaluation,Interesting,Interesting,Interesting,Researcher and Expert 1 agree.,False,,False
+1782990284.19455,Windows,fewshot_heldout,Interesting,Not Interesting,Interesting,Data staging â€” CALDERA T1560 confirmed.,True,researcher,False
+1782990337.19559,Windows,evaluation,Interesting,Not Interesting,Interesting,PS history credential search â€” CALDERA T1552.001 confirmed.,True,researcher,False
+1782990384.19654,Windows,evaluation,Interesting,Not Interesting,Interesting,"New-LocalUser -Name TestUser_PowerShell. CALDERA ""Create a new user in PowerShell"" at 12:05:40 BST â€” 44 seconds before alert. Account name contains CALDERA technique ID T1136.001.",True,researcher,False
+1782990384.19743,Windows,evaluation,Interesting,Not Interesting,Interesting,Account creation/deletion is a direct CALDERA T1136.001 artefact.,True,researcher,False
+1782990384.19775,Windows,evaluation,Interesting,Not Interesting,Interesting,Account creation/deletion is a direct CALDERA T1136.001 artefact.,True,researcher,False
+1782990435.19936,Windows,evaluation,Interesting,Interesting,Interesting,Researcher and Expert 1 agree.,False,,False
+1782990435.19996,Windows,evaluation,Interesting,Interesting,Interesting,Researcher and Expert 1 agree.,False,,False
+1782990495.20119,Windows,evaluation,Interesting,Not Interesting,Interesting,PowerShell TCP socket â€” CALDERA reverse shell simulation confirmed.,True,researcher,False
+1782990495.20185,Windows,evaluation,Interesting,Not Interesting,Not Interesting,Conservative rule: PSScriptPolicyTest files are generic PowerShell execution artefacts. Expert 1 classification accepted.,True,expert,False
+1782990659.20556,Windows,evaluation,Interesting,Not Interesting,Interesting,UAC bypass via ms-settings registry key â€” CALDERA T1548.002 confirmed.,True,researcher,False
+1782990659.20662,Windows,evaluation,Interesting,Not Interesting,Interesting,UAC bypass via ms-settings registry key â€” CALDERA T1548.002 confirmed.,True,researcher,False
+1782990659.20693,Windows,evaluation,Interesting,Not Interesting,Interesting,UAC bypass via ms-settings registry key â€” CALDERA T1548.002 confirmed.,True,researcher,False
+1782990699.20724,Windows,evaluation,Interesting,Interesting,Interesting,Researcher and Expert 1 agree.,False,,False
+1782990699.20782,Windows,evaluation,Interesting,Interesting,Interesting,Researcher and Expert 1 agree.,False,,False
+1782990759.2119,Windows,evaluation,Not Interesting,Not Interesting,Not Interesting,Researcher and Expert 1 agree.,False,,False
+1782990762.21452,Windows,evaluation,Interesting,Interesting,Interesting,Researcher and Expert 1 agree.,False,,False
+1782990762.21511,Windows,evaluation,Interesting,Interesting,Interesting,Researcher and Expert 1 agree.,False,,False
+1782990811.21612,Windows,evaluation,Interesting,Interesting,Interesting,Researcher and Expert 1 agree.,False,,False
+1782990869.21706,Windows,evaluation,Interesting,Not Interesting,Interesting,Windows Security Event Log cleared â€” CALDERA T1070.001 confirmed.,True,researcher,False
+1782990870.21727,Windows,evaluation,Interesting,Not Interesting,Interesting,Windows Security Event Log cleared â€” CALDERA T1070.001 confirmed.,True,researcher,False
+1782990870.21786,Windows,evaluation,Interesting,Not Interesting,Interesting,Windows Security Event Log cleared â€” CALDERA T1070.001 confirmed.,True,researcher,False
+1782991531.21843,Windows,evaluation,Interesting,Interesting,Interesting,Researcher and Expert 1 agree.,False,,False
+1782991535.22144,Windows,evaluation,Interesting,Not Interesting,Interesting,UAC bypass via ms-settings registry key â€” CALDERA T1548.002 confirmed.,True,researcher,False
+1782991540.22323,Windows,evaluation,Interesting,Not Interesting,Interesting,Account creation/deletion is a direct CALDERA T1136.001 artefact.,True,researcher,False
+1782991541.22352,Windows,evaluation,Interesting,Not Interesting,Interesting,Data staging â€” CALDERA T1560 confirmed.,True,researcher,False
+1782991543.22442,Windows,evaluation,Interesting,Not Interesting,Interesting,Data staging â€” CALDERA T1560 confirmed.,True,researcher,False
+1782991545.22531,Windows,evaluation,Interesting,Interesting,Interesting,Researcher and Expert 1 agree.,False,,False
+1782991546.2259,Windows,evaluation,Interesting,Interesting,Interesting,Researcher and Expert 1 agree.,False,,False
+1782991546.23792,Windows,evaluation,Interesting,Not Interesting,Interesting,Post-operation cleanup confirms preceding attack activity. CALDERA correlation confirmed.,True,researcher,True
+1782991549.25513,Windows,evaluation,Interesting,Interesting,Interesting,Researcher and Expert 1 agree.,False,,False
+1782991549.25575,Windows,evaluation,Interesting,Interesting,Interesting,Researcher and Expert 1 agree.,False,,False
+1782994323.30951,Windows,evaluation,Not Interesting,Not Interesting,Not Interesting,Researcher and Expert 1 agree.,False,,False
+1782995883.31505,Windows,evaluation,Not Interesting,Not Interesting,Not Interesting,Researcher and Expert 1 agree.,False,,False
+1782996451.3167,Windows,evaluation,Not Interesting,Not Interesting,Not Interesting,Researcher and Expert 1 agree.,False,,False
+1782996704.3203,Windows,evaluation,Not Interesting,Not Interesting,Not Interesting,Researcher and Expert 1 agree.,False,,False
+1783008269.53259,Windows,evaluation,Not Interesting,Not Interesting,Not Interesting,Researcher and Expert 1 agree.,False,,False
+1783010156.53536,Windows,evaluation,Not Interesting,Not Interesting,Not Interesting,Researcher and Expert 1 agree.,False,,True
+1783011160.54067,Windows,evaluation,Not Interesting,Not Interesting,Not Interesting,Researcher and Expert 1 agree.,False,,False
+1783011217.54096,Windows,evaluation,Not Interesting,Not Interesting,Not Interesting,Researcher and Expert 1 agree.,False,,False
+1783011264.54124,Windows,evaluation,Not Interesting,Not Interesting,Not Interesting,Researcher and Expert 1 agree.,False,,False
+1783016122.56314,Windows,evaluation,Not Interesting,Not Interesting,Not Interesting,Researcher and Expert 1 agree.,False,,False
+1783016140.56337,Windows,evaluation,Not Interesting,Not Interesting,Not Interesting,Researcher and Expert 1 agree.,False,,False
+1783016141.5637,Windows,evaluation,Not Interesting,Not Interesting,Not Interesting,Researcher and Expert 1 agree.,False,,False

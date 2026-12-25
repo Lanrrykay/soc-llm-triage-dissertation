@@ -1,0 +1,232 @@
+New results: 3384 rows, 3384 parsed. Old results: 3384 rows, 3383 parsed.
+Old run: alerts with a tied vote after dropping invalid runs: 0.
+
+=== 1_all_metrics ===
+      Model         Strategy          View   N  TP  TN  FP  FN  Accuracy  Precision    Recall        F1       FPR    Acc_CI   Prec_CI    Rec_CI    FPR_CI F1_CI(boot)
+llama3.1:8b        zero_shot         Run 1 188  72  49  47  20 64.361702  60.504202 78.260870 68.246445 48.958333       NaN       NaN       NaN       NaN         NaN
+llama3.1:8b        zero_shot         Run 2 188  73  53  43  19 67.021277  62.931034 79.347826 70.192308 44.791667       NaN       NaN       NaN       NaN         NaN
+llama3.1:8b        zero_shot         Run 3 188  73  53  43  19 67.021277  62.931034 79.347826 70.192308 44.791667       NaN       NaN       NaN       NaN         NaN
+llama3.1:8b        zero_shot Majority vote 188  73  53  43  19 67.021277  62.931034 79.347826 70.192308 44.791667 60.0-73.3 53.9-71.2 70.0-86.4 35.2-54.7   62.7-77.1
+llama3.1:8b         few_shot         Run 1 188  87  50  46   5 72.872340  65.413534 94.565217 77.333333 47.916667       NaN       NaN       NaN       NaN         NaN
+llama3.1:8b         few_shot         Run 2 188  88  47  49   4 71.808511  64.233577 95.652174 76.855895 51.041667       NaN       NaN       NaN       NaN         NaN
+llama3.1:8b         few_shot         Run 3 188  88  47  49   4 71.808511  64.233577 95.652174 76.855895 51.041667       NaN       NaN       NaN       NaN         NaN
+llama3.1:8b         few_shot Majority vote 188  88  47  49   4 71.808511  64.233577 95.652174 76.855895 51.041667 65.0-77.8 55.9-71.8 89.3-98.3 41.2-60.8   70.3-82.5
+llama3.1:8b chain_of_thought         Run 1 188  68  54  42  24 64.893617  61.818182 73.913043 67.326733 43.750000       NaN       NaN       NaN       NaN         NaN
+llama3.1:8b chain_of_thought         Run 2 188  72  53  43  20 66.489362  62.608696 78.260870 69.565217 44.791667       NaN       NaN       NaN       NaN         NaN
+llama3.1:8b chain_of_thought         Run 3 188  69  50  46  23 63.297872  60.000000 75.000000 66.666667 47.916667       NaN       NaN       NaN       NaN         NaN
+llama3.1:8b chain_of_thought Majority vote 188  70  53  43  22 65.425532  61.946903 76.086957 68.292683 44.791667 58.4-71.9 52.7-70.4 66.4-83.6 35.2-54.7   60.6-75.2
+ mistral:7b        zero_shot         Run 1 188  90  23  73   2 60.106383  55.214724 97.826087 70.588235 76.041667       NaN       NaN       NaN       NaN         NaN
+ mistral:7b        zero_shot         Run 2 188  90  22  74   2 59.574468  54.878049 97.826087 70.312500 77.083333       NaN       NaN       NaN       NaN         NaN
+ mistral:7b        zero_shot         Run 3 188  90  22  74   2 59.574468  54.878049 97.826087 70.312500 77.083333       NaN       NaN       NaN       NaN         NaN
+ mistral:7b        zero_shot Majority vote 188  90  22  74   2 59.574468  54.878049 97.826087 70.312500 77.083333 52.4-66.3 47.2-62.3 92.4-99.4 67.7-84.4   63.5-76.3
+ mistral:7b         few_shot         Run 1 188  87  41  55   5 68.085106  61.267606 94.565217 74.358974 57.291667       NaN       NaN       NaN       NaN         NaN
+ mistral:7b         few_shot         Run 2 188  86  48  48   6 71.276596  64.179104 93.478261 76.106195 50.000000       NaN       NaN       NaN       NaN         NaN
+ mistral:7b         few_shot         Run 3 188  86  48  48   6 71.276596  64.179104 93.478261 76.106195 50.000000       NaN       NaN       NaN       NaN         NaN
+ mistral:7b         few_shot Majority vote 188  86  48  48   6 71.276596  64.179104 93.478261 76.106195 50.000000 64.4-77.3 55.8-71.8 86.5-97.0 40.2-59.8   69.6-81.9
+ mistral:7b chain_of_thought         Run 1 188  89  31  65   3 63.829787  57.792208 96.739130 72.357724 67.708333       NaN       NaN       NaN       NaN         NaN
+ mistral:7b chain_of_thought         Run 2 188  84  34  62   8 62.765957  57.534247 91.304348 70.588235 64.583333       NaN       NaN       NaN       NaN         NaN
+ mistral:7b chain_of_thought         Run 3 188  86  34  62   6 63.829787  58.108108 93.478261 71.666667 64.583333       NaN       NaN       NaN       NaN         NaN
+ mistral:7b chain_of_thought Majority vote 188  87  34  62   5 64.361702  58.389262 94.565217 72.199170 64.583333 57.3-70.9 50.4-66.0 87.9-97.7 54.6-73.4   65.2-78.2
+
+=== 2_single_run_mean_sd ===
+      Model         Strategy  Accuracy_mean  Accuracy_std  Precision_mean  Precision_std  Recall_mean  Recall_std  F1_mean  F1_std  FPR_mean  FPR_std
+llama3.1:8b chain_of_thought          64.89          1.60           61.48           1.34        75.72        2.26    67.85    1.52     45.49     2.17
+llama3.1:8b         few_shot          72.16          0.61           64.63           0.68        95.29        0.63    77.02    0.28     50.00     1.80
+llama3.1:8b        zero_shot          66.13          1.54           62.12           1.40        78.99        0.63    69.54    1.12     46.18     2.41
+ mistral:7b chain_of_thought          63.48          0.61           57.81           0.29        93.84        2.74    71.54    0.89     65.62     1.80
+ mistral:7b         few_shot          70.21          1.84           63.21           1.68        93.84        0.63    75.52    1.01     52.43     4.21
+ mistral:7b        zero_shot          59.75          0.31           54.99           0.19        97.83        0.00    70.40    0.16     76.74     0.60
+
+=== 3_majority_vote_CI ===
+      Model         Strategy   N  TP  TN  FP  FN  Accuracy  Precision    Recall        F1       FPR    Acc_CI   Prec_CI    Rec_CI    FPR_CI F1_CI(boot)
+llama3.1:8b        zero_shot 188  73  53  43  19 67.021277  62.931034 79.347826 70.192308 44.791667 60.0-73.3 53.9-71.2 70.0-86.4 35.2-54.7   62.7-77.1
+llama3.1:8b         few_shot 188  88  47  49   4 71.808511  64.233577 95.652174 76.855895 51.041667 65.0-77.8 55.9-71.8 89.3-98.3 41.2-60.8   70.3-82.5
+llama3.1:8b chain_of_thought 188  70  53  43  22 65.425532  61.946903 76.086957 68.292683 44.791667 58.4-71.9 52.7-70.4 66.4-83.6 35.2-54.7   60.6-75.2
+ mistral:7b        zero_shot 188  90  22  74   2 59.574468  54.878049 97.826087 70.312500 77.083333 52.4-66.3 47.2-62.3 92.4-99.4 67.7-84.4   63.5-76.3
+ mistral:7b         few_shot 188  86  48  48   6 71.276596  64.179104 93.478261 76.106195 50.000000 64.4-77.3 55.8-71.8 86.5-97.0 40.2-59.8   69.6-81.9
+ mistral:7b chain_of_thought 188  87  34  62   5 64.361702  58.389262 94.565217 72.199170 64.583333 57.3-70.9 50.4-66.0 87.9-97.7 54.6-73.4   65.2-78.2
+
+=== 4_mcnemar_new ===
+      Model        S1               S2  Acc_S1  Acc_S2  Diff_pp  b_S1correct_S2wrong  c_S1wrong_S2correct  Discordant  Raw_p_exact  McNemar_chi2_cc  Raw_p_chi2_cc  OddsRatio_c_over_b  Holm_adj_p  Significant_0.05_after_Holm
+llama3.1:8b zero_shot         few_shot   67.02   71.81     4.79                   14                   23          37     0.187742            1.730       0.188445            1.642857    0.375483                        False
+llama3.1:8b zero_shot chain_of_thought   67.02   65.43    -1.60                    9                    6          15     0.607239            0.267       0.605577            0.666667    0.607239                        False
+llama3.1:8b  few_shot chain_of_thought   71.81   65.43    -6.38                   25                   13          38     0.072951            3.184       0.074353            0.520000    0.218854                        False
+ mistral:7b zero_shot         few_shot   59.57   71.28    11.70                    5                   27          32     0.000113           13.781       0.000205            5.400000    0.000339                         True
+ mistral:7b zero_shot chain_of_thought   59.57   64.36     4.79                    5                   14          19     0.063568            3.368       0.066457            2.800000    0.063568                        False
+ mistral:7b  few_shot chain_of_thought   71.28   64.36    -6.91                   18                    5          23     0.010622            6.261       0.012343            0.277778    0.021244                         True
+
+=== 5_consistency ===
+      Model         Strategy  Consistency_pct  Meets_90pct  Consistently_correct_n  Consistently_incorrect_n  Inconsistent_n  Consistently_correct_pct  Consistently_incorrect_pct  Inconsistent_pct
+llama3.1:8b        zero_shot            93.09         True                     117                        58              13                     62.23                       30.85              6.91
+llama3.1:8b         few_shot            92.55         True                     129                        45              14                     68.62                       23.94              7.45
+llama3.1:8b chain_of_thought            84.57        False                     107                        52              29                     56.91                       27.66             15.43
+ mistral:7b        zero_shot            98.40         True                     111                        74               3                     59.04                       39.36              1.60
+ mistral:7b         few_shot            85.11        False                     117                        43              28                     62.23                       22.87             14.89
+ mistral:7b chain_of_thought            86.70        False                     106                        57              25                     56.38                       30.32             13.30
+
+=== 6_latency_throughput ===
+      Model         Strategy  Single_run_mean_s  Single_run_max_s  Single_throughput_alerts_per_h  Majority_vote_mean_s  Majority_vote_throughput_alerts_per_h
+llama3.1:8b        zero_shot               30.3              79.8                           118.7                  91.0                                   39.6
+llama3.1:8b         few_shot               50.2             124.9                            71.8                 150.5                                   23.9
+llama3.1:8b chain_of_thought              120.2             178.4                            29.9                 360.7                                   10.0
+ mistral:7b        zero_shot               32.2              72.5                           111.9                  96.5                                   37.3
+ mistral:7b         few_shot               52.9             116.4                            68.1                 158.6                                   22.7
+ mistral:7b chain_of_thought              120.6             258.2                            29.9                 361.7                                   10.0
+
+=== 7_rule_level_baseline ===
+              Tier  Threshold_level_ge  Common_cutoff   N  TP  TN  FP  FN  Accuracy  Precision     Recall        F1        FPR
+          A_all188                   1          False 188  92   0  96   0 48.936170  48.936170 100.000000 65.714286 100.000000
+          A_all188                   2          False 188  92   0  96   0 48.936170  48.936170 100.000000 65.714286 100.000000
+          A_all188                   3          False 188  92   0  96   0 48.936170  48.936170 100.000000 65.714286 100.000000
+          A_all188                   4          False 188  64  60  36  28 65.957447  64.000000  69.565217 66.666667  37.500000
+          A_all188                   5          False 188  53  61  35  39 60.638298  60.227273  57.608696 58.888889  36.458333
+          A_all188                   6          False 188  52  67  29  40 63.297872  64.197531  56.521739 60.115607  30.208333
+          A_all188                   7           True 188  47  70  26  45 62.234043  64.383562  51.086957 56.969697  27.083333
+          A_all188                   8          False 188  47  73  23  45 63.829787  67.142857  51.086957 58.024691  23.958333
+          A_all188                   9          False 188  41  73  23  51 60.638298  64.062500  44.565217 52.564103  23.958333
+          A_all188                  10           True 188  41  74  22  51 61.170213  65.079365  44.565217 52.903226  22.916667
+          A_all188                  11          False 188  26  78  18  66 55.319149  59.090909  28.260870 38.235294  18.750000
+          A_all188                  12           True 188  26  78  18  66 55.319149  59.090909  28.260870 38.235294  18.750000
+          A_all188                  13          False 188   9  83  13  83 48.936170  40.909091   9.782609 15.789474  13.541667
+          A_all188                  14          False 188   7  83  13  85 47.872340  35.000000   7.608696 12.500000  13.541667
+          A_all188                  15          False 188   0  83  13  92 44.148936   0.000000   0.000000       NaN  13.541667
+B_no_disagreements                   1          False 130  49   0  81   0 37.692308  37.692308 100.000000 54.748603 100.000000
+B_no_disagreements                   2          False 130  49   0  81   0 37.692308  37.692308 100.000000 54.748603 100.000000
+B_no_disagreements                   3          False 130  49   0  81   0 37.692308  37.692308 100.000000 54.748603 100.000000
+B_no_disagreements                   4          False 130  40  56  25   9 73.846154  61.538462  81.632653 70.175439  30.864198
+B_no_disagreements                   5          False 130  29  57  24  20 66.153846  54.716981  59.183673 56.862745  29.629630
+B_no_disagreements                   6          False 130  29  63  18  20 70.769231  61.702128  59.183673 60.416667  22.222222
+B_no_disagreements                   7           True 130  24  65  16  25 68.461538  60.000000  48.979592 53.932584  19.753086
+B_no_disagreements                   8          False 130  24  68  13  25 70.769231  64.864865  48.979592 55.813953  16.049383
+B_no_disagreements                   9          False 130  19  68  13  30 66.923077  59.375000  38.775510 46.913580  16.049383
+B_no_disagreements                  10           True 130  19  69  12  30 67.692308  61.290323  38.775510 47.500000  14.814815
+B_no_disagreements                  11          False 130  12  72   9  37 64.615385  57.142857  24.489796 34.285714  11.111111
+B_no_disagreements                  12           True 130  12  72   9  37 64.615385  57.142857  24.489796 34.285714  11.111111
+B_no_disagreements                  13          False 130   4  73   8  45 59.230769  33.333333   8.163265 13.114754   9.876543
+B_no_disagreements                  14          False 130   4  73   8  45 59.230769  33.333333   8.163265 13.114754   9.876543
+B_no_disagreements                  15          False 130   0  73   8  49 56.153846   0.000000   0.000000       NaN   9.876543
+
+=== 8_label_tiers_majority ===
+                          Tier       Model         Strategy  Positives   N  TP  TN  FP  FN  Accuracy  Precision    Recall        F1       FPR
+                      A_all188 llama3.1:8b        zero_shot         92 188  73  53  43  19 67.021277  62.931034 79.347826 70.192308 44.791667
+                      A_all188 llama3.1:8b         few_shot         92 188  88  47  49   4 71.808511  64.233577 95.652174 76.855895 51.041667
+                      A_all188 llama3.1:8b chain_of_thought         92 188  70  53  43  22 65.425532  61.946903 76.086957 68.292683 44.791667
+                      A_all188  mistral:7b        zero_shot         92 188  90  22  74   2 59.574468  54.878049 97.826087 70.312500 77.083333
+                      A_all188  mistral:7b         few_shot         92 188  86  48  48   6 71.276596  64.179104 93.478261 76.106195 50.000000
+                      A_all188  mistral:7b chain_of_thought         92 188  87  34  62   5 64.361702  58.389262 94.565217 72.199170 64.583333
+            B_no_disagreements llama3.1:8b        zero_shot         49 130  41  48  33   8 68.461538  55.405405 83.673469 66.666667 40.740741
+            B_no_disagreements llama3.1:8b         few_shot         49 130  48  43  38   1 70.000000  55.813953 97.959184 71.111111 46.913580
+            B_no_disagreements llama3.1:8b chain_of_thought         49 130  43  49  32   6 70.769231  57.333333 87.755102 69.354839 39.506173
+            B_no_disagreements  mistral:7b        zero_shot         49 130  48  18  63   1 50.769231  43.243243 97.959184 60.000000 77.777778
+            B_no_disagreements  mistral:7b         few_shot         49 130  48  44  37   1 70.769231  56.470588 97.959184 71.641791 45.679012
+            B_no_disagreements  mistral:7b chain_of_thought         49 130  48  30  51   1 60.000000  48.484848 97.959184 64.864865 62.962963
+C_no_disagreements_no_gap_rows llama3.1:8b        zero_shot         47 125  39  46  32   8 68.000000  54.929577 82.978723 66.101695 41.025641
+C_no_disagreements_no_gap_rows llama3.1:8b         few_shot         47 125  46  41  37   1 69.600000  55.421687 97.872340 70.769231 47.435897
+C_no_disagreements_no_gap_rows llama3.1:8b chain_of_thought         47 125  42  47  31   5 71.200000  57.534247 89.361702 70.000000 39.743590
+C_no_disagreements_no_gap_rows  mistral:7b        zero_shot         47 125  46  18  60   1 51.200000  43.396226 97.872340 60.130719 76.923077
+C_no_disagreements_no_gap_rows  mistral:7b         few_shot         47 125  46  42  36   1 70.400000  56.097561 97.872340 71.317829 46.153846
+C_no_disagreements_no_gap_rows  mistral:7b chain_of_thought         47 125  46  28  50   1 59.200000  47.916667 97.872340 64.335664 64.102564
+
+=== 9_old_vs_new ===
+      Model         Strategy  Old_acc  New_acc  Diff_pp  Old_F1  New_F1  b_old_correct_new_wrong  c_old_wrong_new_correct  Raw_p_exact  Verdicts_changed_n  Old_ties  Holm_adj_p(6)
+llama3.1:8b        zero_shot    72.34    67.02    -5.32   74.26   70.19                       26                       16     0.164149                  42         0       0.492448
+llama3.1:8b         few_shot    73.40    71.81    -1.60   75.96   76.86                       14                       11     0.690038                  25         0       0.783057
+llama3.1:8b chain_of_thought    72.87    65.43    -7.45   70.86   68.29                       35                       21     0.081427                  56         0       0.325707
+ mistral:7b        zero_shot    53.19    59.57     6.38   67.41   70.31                        6                       18     0.022656                  24         0       0.135935
+ mistral:7b         few_shot    68.09    71.28     3.19   73.91   76.11                       14                       20     0.391528                  34         0       0.783057
+ mistral:7b chain_of_thought    56.38    64.36     7.98   68.22   72.20                       13                       28     0.027533                  41         0       0.137666
+
+=== 10_fewshot_overlap_examples ===
+Example  Max_similarity  Eval_alerts_ge_0_80  Eval_alerts_ge_0_90
+FS-I-01           0.957                    5                    1
+FS-I-02           0.931                    9                    2
+FS-I-03           0.966                    1                    1
+FS-I-04           0.743                    0                    0
+FS-N-01           0.849                    1                    0
+FS-N-02           0.956                    5                    1
+FS-N-03           0.380                    0                    0
+FS-N-04           0.406                    0                    0
+
+=== 11_fewshot_overlap_effect ===
+      Model Strategy  Flagged_alerts  Kept  Acc_all  Acc_without_flagged  F1_all  F1_without_flagged
+llama3.1:8b few_shot              21   167    71.81                70.06   76.86               75.00
+ mistral:7b few_shot              21   167    71.28                70.06   76.11               74.23
+
+=== 12_confidence ===
+      Model         Strategy Confidence  Rows  Accuracy  Share_pct
+llama3.1:8b chain_of_thought       High   495     67.07      87.77
+llama3.1:8b chain_of_thought        Low     1    100.00       0.18
+llama3.1:8b chain_of_thought     Medium    68     48.53      12.06
+llama3.1:8b         few_shot       High   560     72.14      99.29
+llama3.1:8b         few_shot     Medium     4     75.00       0.71
+llama3.1:8b        zero_shot       High   559     66.01      99.11
+llama3.1:8b        zero_shot     Medium     5     80.00       0.89
+ mistral:7b chain_of_thought       High   340     76.47      60.28
+ mistral:7b chain_of_thought        Low     7     71.43       1.24
+ mistral:7b chain_of_thought     Medium   217     42.86      38.48
+ mistral:7b         few_shot       High   345     80.29      61.17
+ mistral:7b         few_shot     Medium   219     54.34      38.83
+ mistral:7b        zero_shot       High   406     65.76      71.99
+ mistral:7b        zero_shot     Medium   158     44.30      28.01
+
+=== 13_confidence_escalation ===
+      Model         Strategy  Escalated_if_Low_or_Medium_pct  Escalated_if_Low_pct  Acc_High  Acc_NotHigh
+llama3.1:8b        zero_shot                            0.89                  0.00     66.01        80.00
+llama3.1:8b         few_shot                            0.71                  0.00     72.14        75.00
+llama3.1:8b chain_of_thought                           12.23                  0.18     67.07        49.28
+ mistral:7b        zero_shot                           28.01                  0.00     65.76        44.30
+ mistral:7b         few_shot                           38.83                  0.00     80.29        54.34
+ mistral:7b chain_of_thought                           39.72                  1.24     76.47        43.75
+
+=== 14_severity_reliance ===
+      Model         Strategy  Threshold  Agree_with_baseline_pct  Alerts_where_baseline_wrong  LLM_acc_there  Baseline_acc_overall  LLM_acc_overall  Corr_level_vs_LLM_vote
+llama3.1:8b        zero_shot          7                    56.91                           71          63.38                 62.23            67.02                   0.249
+llama3.1:8b        zero_shot         10                    56.91                           73          63.01                 61.17            67.02                   0.249
+llama3.1:8b        zero_shot         12                    53.19                           84          65.48                 55.32            67.02                   0.249
+llama3.1:8b         few_shot          7                    58.51                           71          67.61                 62.23            71.81                   0.333
+llama3.1:8b         few_shot         10                    56.38                           73          69.86                 61.17            71.81                   0.333
+llama3.1:8b         few_shot         12                    47.34                           84          77.38                 55.32            71.81                   0.333
+llama3.1:8b chain_of_thought          7                    61.70                           71          54.93                 62.23            65.43                   0.322
+llama3.1:8b chain_of_thought         10                    60.64                           73          56.16                 61.17            65.43                   0.322
+llama3.1:8b chain_of_thought         12                    54.79                           84          61.90                 55.32            65.43                   0.322
+ mistral:7b        zero_shot          7                    48.40                           71          64.79                 62.23            59.57                   0.211
+ mistral:7b        zero_shot         10                    44.15                           73          69.86                 61.17            59.57                   0.211
+ mistral:7b        zero_shot         12                    35.11                           84          77.38                 55.32            59.57                   0.211
+ mistral:7b         few_shot          7                    63.30                           71          60.56                 62.23            71.28                   0.400
+ mistral:7b         few_shot         10                    59.04                           73          65.75                 61.17            71.28                   0.400
+ mistral:7b         few_shot         12                    50.00                           84          73.81                 55.32            71.28                   0.400
+ mistral:7b chain_of_thought          7                    56.38                           71          60.56                 62.23            64.36                   0.345
+ mistral:7b chain_of_thought         10                    52.13                           73          65.75                 61.17            64.36                   0.345
+ mistral:7b chain_of_thought         12                    44.15                           84          72.62                 55.32            64.36                   0.345
+
+=== 15_per_platform_majority ===
+Platform       Model         Strategy  Positives  N  TP  TN  FP  FN  Accuracy  Precision    Recall        F1       FPR
+ Windows llama3.1:8b        zero_shot         54 89  47  16  19   7 70.786517  71.212121 87.037037 78.333333 54.285714
+ Windows llama3.1:8b         few_shot         54 89  52  15  20   2 75.280899  72.222222 96.296296 82.539683 57.142857
+ Windows llama3.1:8b chain_of_thought         54 89  43  15  20  11 65.168539  68.253968 79.629630 73.504274 57.142857
+ Windows  mistral:7b        zero_shot         54 89  53   8  27   1 68.539326  66.250000 98.148148 79.104478 77.142857
+ Windows  mistral:7b         few_shot         54 89  53  16  19   1 77.528090  73.611111 98.148148 84.126984 54.285714
+ Windows  mistral:7b chain_of_thought         54 89  53  10  25   1 70.786517  67.948718 98.148148 80.303030 71.428571
+   Linux llama3.1:8b        zero_shot         38 99  26  37  24  12 63.636364  52.000000 68.421053 59.090909 39.344262
+   Linux llama3.1:8b         few_shot         38 99  36  32  29   2 68.686869  55.384615 94.736842 69.902913 47.540984
+   Linux llama3.1:8b chain_of_thought         38 99  27  38  23  11 65.656566  54.000000 71.052632 61.363636 37.704918
+   Linux  mistral:7b        zero_shot         38 99  37  14  47   1 51.515152  44.047619 97.368421 60.655738 77.049180
+   Linux  mistral:7b         few_shot         38 99  33  32  29   5 65.656566  53.225806 86.842105 66.000000 47.540984
+   Linux  mistral:7b chain_of_thought         38 99  34  24  37   4 58.585859  47.887324 89.473684 62.385321 60.655738
+
+=== 16_agreement_kappa ===
+           Set   N  Observed_agreement_pct  Cohen_kappa  Disagreements  Researcher_Int_Expert_Not  Expert_Int_Researcher_Not  Resolved_to_researcher  Resolved_to_expert
+       All 196 196                   69.39        0.408             60                         55                          5                      42                  18
+Evaluation 188 188                   69.15        0.405             58                         53                          5                      40                  18
+       Windows  93                   65.59        0.351             32                         28                          4                      18                  14
+         Linux 103                   72.82        0.399             28                         27                          1                      24                   4
+
+=== 17_cot_json_first_counts ===
+      Model  1  2  3  Total
+llama3.1:8b  0  0  0      0
+ mistral:7b  9 12 12     33
+
+=== 18_cot_compliance_sensitivity ===
+      Model  Alerts_with_json_first_run  Kept  Acc_all  Acc_excl  F1_all  F1_excl  FPR_all  FPR_excl
+llama3.1:8b                           0   188    65.43     65.43   68.29    68.29    44.79     44.79
+ mistral:7b                          12   176    64.36     64.77   72.20    72.07    64.58     62.64

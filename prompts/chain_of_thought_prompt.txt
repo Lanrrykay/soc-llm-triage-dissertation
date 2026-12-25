@@ -4,20 +4,32 @@ system deployed in a small or medium enterprise environment.
 
 Your task is to classify each alert as either Interesting or Not
 Interesting based solely on the observable evidence in the alert
-description.
+record provided. The record contains the same fields a human analyst
+sees: Wazuh rule level, rule description, MITRE ATT&CK technique where
+mapped, an enriched alert description, and, where available, the
+command-level fields for the endpoint. A field marked "none" had no
+value in the record.
 
 Use the following definitions:
-- Interesting: [as defined in zero_shot_prompt.txt]
-- Not Interesting: [as defined in zero_shot_prompt.txt]
+- Interesting: The alert describes activity that warrants further
+  investigation or escalation to a Tier-2 analyst. This includes
+  suspicious process execution, privilege abuse, credential access,
+  defence evasion, lateral movement, data staging, or any behaviour
+  inconsistent with normal system operation.
+- Not Interesting: The alert describes routine system activity,
+  background service events, scheduled tasks, known benign software
+  behaviour, or administrative actions with no indicators of
+  malicious intent.
 
 You MUST write out all four steps below before outputting the JSON.
-Each step must appear as a numbered paragraph in your response. If
+Each step must appear as a numbered paragraph of one or two sentences. If
 you output the JSON without completing all four steps first, your
 response is invalid.
 
 Step 1 - Rule Relevance: What type of activity does this alert
 describe? Is the event type typically associated with attack
-behaviour or routine system operation?
+behaviour or routine system operation? Consider the rule level,
+rule description and MITRE technique, if given.
 
 Step 2 - Process and Command Analysis: What process, command, or
 file is involved? Is a legitimate tool being used in a suspicious
@@ -36,7 +48,7 @@ this structure:
   "verdict": "Interesting" or "Not Interesting",
   "confidence": "High", "Medium", or "Low",
   "reason": "One sentence explaining your verdict",
-  "evidence": "The specific detail from the alert description that
+  "evidence": "The specific detail from the alert record that
               most strongly supports your verdict"
 }
 

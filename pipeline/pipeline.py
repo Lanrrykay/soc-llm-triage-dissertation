@@ -1,246 +1,148 @@
 """
-pipeline.py
+pipeline.py - classification pipeline used for the reported runs
+SOC alert triage with information parity (fixed generation settings).
 
-LLM-based SOC alert triage classification pipeline.
+The model receives the same fields the human labellers saw on the labelling
+sheet (verdict columns removed): Alert ID, Timestamp, Platform, Rule Level,
+Rule Description, MITRE Technique, enriched Alert Description, and the
+platform-specific command fields. Fields with no value are shown as "none".
 
-Submits alert descriptions to a locally hosted Ollama model under one of
-three prompting strategies (zero-shot, few-shot, Chain-of-Thought) and
-records the resulting classification, run by run, with checkpoint-based
-resumption so an interrupted run can be restarted without repeating
-completed work.
+Sampling options are now SENT with every request (v1 did not send them).
+Results go to a CSV (append-only) with full raw responses and token counts.
 
-Reproduced from Appendix E of the accompanying dissertation:
-"Prompt Engineering Strategies for LLM-Based SOC Alert Triage:
-A Comparative Study for Resource-Constrained SME Environments"
-(Sections 3.6.1-3.6.4, Appendix D-E).
-
-Usage:
-    python pipeline.py --model llama3.1:8b --strategy zero_shot
-    python pipeline.py --model mistral:7b  --strategy chain_of_thought
-
-The full system prompts (SYSTEM_SIMPLE and SYSTEM_COT) are reproduced
-verbatim in Appendix D / prompts/ of this repository and should be pasted
-into the two placeholders below before running.
+Usage:  python pipeline.py --model llama3.1:8b --strategy zero_shot
 """
-
-import requests
-import json
-import re
-import time
-import argparse
-import os
-import pandas as pd
+import argparse, csv, json, os, re, time
 from datetime import datetime
+import pandas as pd, requests
 
-# ---------------------------------------------------------------------------
-# E.1 — Configuration and System Prompts
-# ---------------------------------------------------------------------------
-
-DATA_PATH    = r"<path to dataset directory>"
-INPUT_FILE   = os.path.join(DATA_PATH, "Classification_Input_LLM.xlsx")
-FEWSHOT_FILE = os.path.join(DATA_PATH, "FewShot_Examples.xlsx")
-RESULTS_FILE = os.path.join(DATA_PATH, "Classification_Results_Raw.xlsx")
-
-OLLAMA_URL = "http://localhost:11434/api/generate"
+HERE = os.path.dirname(os.path.abspath(__file__))
+INPUT_FILE    = os.path.join(HERE, "..", "data", "Classification_Input_LLM.csv")
+FEWSHOT_FILE  = os.path.join(HERE, "..", "data", "FewShot_Examples.csv")
+RESULTS_FILE  = os.path.join(HERE, "..", "results", "Classification_Results_rerun.csv")
+OLLAMA = "http://localhost:11434"
 RUNS = 3
+TIMEOUTS = {"llama3.1:8b": {"zero_shot": 120, "few_shot": 180, "chain_of_thought": 600},
+            "mistral:7b":  {"zero_shot": 120, "few_shot": 180, "chain_of_thought": 300}}
+BASE_OPTIONS = {"temperature": 0.2, "num_ctx": 4096, "top_p": 0.9, "top_k": 40}   # sent in every request
+NUM_PREDICT = {"zero_shot": 256, "few_shot": 256, "chain_of_thought": 900}        # output cap; CoT value to be confirmed by pilot
+KEEP_ALIVE = "30m"
+def options_for(strategy, run):
+    return {**BASE_OPTIONS, "seed": run, "num_predict": NUM_PREDICT[strategy]}
 
-TIMEOUTS = {
-    "llama3.1:8b": {"zero_shot": 120, "few_shot": 180, "chain_of_thought": 600},
-    "mistral:7b":  {"zero_shot": 120, "few_shot": 180, "chain_of_thought": 300},
+FIELDS = {  # order shown to the model; platform decides which command fields apply
+    "common":  ["Alert_ID", "Timestamp", "Platform", "Rule Level", "Rule Description", "MITRE Technique"],
+    "Windows": ["Command Line"],
+    "Linux":   ["Audit Command", "Exec Arguments", "Sudo Command"],
 }
+LABEL = {"Alert_ID": "Alert ID"}
 
-# Note: these options are defined but NOT passed in the request payload in
-# call_ollama() below (see E.4) — inference proceeded under Ollama's default
-# sampling configuration for each model. Kept here to document the intended
-# configuration referenced in Section 3.6.1.
-OLLAMA_OPTIONS = {
-    "temperature": 0.2, "num_ctx": 4096,
-}
+def _read(name):
+    return open(os.path.join(HERE, "prompts", name), encoding="utf-8").read().strip()
 
-# Full text reproduced in prompts/zero_shot_prompt.txt (Appendix D.1)
-SYSTEM_SIMPLE = """[Reproduced in full in prompts/zero_shot_prompt.txt — Appendix D.1]"""
+def render_alert(row):
+    """Same fields as the labelling sheet, platform-specific ones only for that platform."""
+    keys = FIELDS["common"] + FIELDS[row["Platform"]]
+    val = lambda k: (str(row.get(k, "")).strip() if pd.notna(row.get(k, "")) and str(row.get(k, "")).strip() else "none")
+    lines = [f"{LABEL.get(k, k)}: {val(k)}" for k in keys]
+    lines.append(f"Alert Description: {val('Alert Description')}")
+    return "\n".join(lines)
 
-# Full text reproduced in prompts/chain_of_thought_prompt.txt (Appendix D.3)
-SYSTEM_COT = """[Reproduced in full in prompts/chain_of_thought_prompt.txt — Appendix D.3]"""
+def build_zero_shot(row): return _read("zero_shot_prompt.txt") + "\n\nAlert Record:\n" + render_alert(row)
+def build_cot(row):       return _read("chain_of_thought_prompt.txt") + "\n\nAlert Record:\n" + render_alert(row)
 
-
-# ---------------------------------------------------------------------------
-# E.2 — Prompt Construction Functions
-# ---------------------------------------------------------------------------
-
-def build_zero_shot(alert_desc):
-    return SYSTEM_SIMPLE + "\n\nAlert Description:\n" + alert_desc
-
-
-def build_few_shot(alert_desc, fs_df):
-    examples = "\n\nHere are examples of correctly classified alerts:\n"
-    for _, row in fs_df.iterrows():
-        ex_json = json.dumps({
-            "verdict": row["Label"],
-            "confidence": "High",
-            "reason": str(row["Selection_Rationale"])[:120],
-            "evidence": str(row["Alert_Description"])[:80]
-        }, indent=2)
-        examples += f"\nAlert Description:\n{row['Alert_Description']}\n\nResponse:\n{ex_json}\n"
-    return SYSTEM_SIMPLE + examples + "\n\nNow classify this alert.\n\nAlert Description:\n" + alert_desc
-
-
-def build_cot(alert_desc):
-    return SYSTEM_COT + "\n\nAlert Description:\n" + alert_desc
-
-
-# ---------------------------------------------------------------------------
-# E.3 — Response Parsing
-# ---------------------------------------------------------------------------
+def build_few_shot(row, fs):
+    ex = "\n\nHere are examples of correctly classified alerts:\n"
+    for _, e in fs.iterrows():
+        resp = json.dumps({"verdict": e["Label"], "confidence": e["Example_Confidence"],
+                           "reason": e["Example_Reason"], "evidence": e["Example_Evidence"]}, indent=2)
+        ex += f"\nAlert Record:\n{render_alert(e)}\n\nResponse:\n{resp}\n"
+    return _read("zero_shot_prompt.txt") + ex + "\n\nNow classify this alert.\n\nAlert Record:\n" + render_alert(row)
 
 def parse_response(raw):
     try:
-        start = raw.rfind("{")
-        end   = raw.rfind("}") + 1
-        if start == -1 or end == 0:
-            return None, "NO_JSON_FOUND"
-        json_part = raw[start:end]
-        json_clean = re.sub(
-            r'(?<!\\)\\(?!["\\/bfnrt]|u[0-9a-fA-F]{4})',
-            r'\\\\', json_part
-        )
-        parsed = json.loads(json_clean)
-        verdict = parsed.get("verdict", "").strip()
-        if verdict not in ["Interesting", "Not Interesting"]:
-            return None, f"INVALID_VERDICT: {verdict}"
-        return parsed, "OK"
-    except json.JSONDecodeError as e:
-        return None, f"JSON_ERROR: {str(e)[:80]}"
+        # Anchor on the last "verdict" key, then take the nearest "{" before it. Using the last "{" in the
+        # response breaks when a quoted command line in "evidence" contains braces (e.g. PowerShell "try {").
+        k = raw.rfind('"verdict"')
+        s = raw.rfind("{", 0, k) if k != -1 else raw.rfind("{")
+        e = raw.rfind("}") + 1
+        if s == -1 or e == 0: return None, "NO_JSON_FOUND"
+        j = re.sub(r'(?<!\\)\\(?!["\\/bfnrt]|u[0-9a-fA-F]{4})', r'\\\\', raw[s:e])
+        p = json.loads(j); v = p.get("verdict", "").strip()
+        if v not in ("Interesting", "Not Interesting"): return None, f"INVALID_VERDICT: {v}"
+        return p, "OK"
+    except json.JSONDecodeError as ex:
+        return None, f"JSON_ERROR: {str(ex)[:80]}"
 
-
-# ---------------------------------------------------------------------------
-# E.4 — Ollama API Call
-# ---------------------------------------------------------------------------
-# No sampling parameters (temperature, top_p, or context window) are passed
-# in the request payload. Inference therefore proceeded under Ollama's
-# default configuration for each model (see Section 3.6.1).
-
-def call_ollama(model, prompt, timeout):
+def call_ollama(model, prompt, timeout, options):
     try:
-        response = requests.post(
-            OLLAMA_URL,
-            json={"model": model, "prompt": prompt, "stream": False},
-            timeout=timeout
-        )
-        if response.status_code != 200:
-            return None, f"HTTP_{response.status_code}"
-        raw = response.json().get("response", "").strip()
-        return raw, "OK"
-    except requests.exceptions.Timeout:
-        return None, "TIMEOUT"
-    except requests.exceptions.ConnectionError:
-        return None, "CONNECTION_ERROR"
-    except Exception as e:
-        return None, f"ERROR: {str(e)[:80]}"
+        r = requests.post(f"{OLLAMA}/api/generate", timeout=timeout,
+                          json={"model": model, "prompt": prompt, "stream": False, "keep_alive": KEEP_ALIVE, "options": options})
+        if r.status_code != 200: return None, f"HTTP_{r.status_code}", {}
+        j = r.json()
+        return j.get("response", "").strip(), "OK", {"prompt_tokens": j.get("prompt_eval_count"), "output_tokens": j.get("eval_count"), "done_reason": j.get("done_reason")}
+    except requests.exceptions.Timeout: return None, "TIMEOUT", {}
+    except requests.exceptions.ConnectionError: return None, "CONNECTION_ERROR", {}
+    except Exception as ex: return None, f"ERROR: {str(ex)[:80]}", {}
 
+def model_info(model):
+    try:
+        j = requests.post(f"{OLLAMA}/api/show", json={"model": model}, timeout=30).json()
+        d = j.get("details", {})
+        return {"family": d.get("family"), "params": d.get("parameter_size"), "quant": d.get("quantization_level"), "digest": j.get("digest")}
+    except Exception: return {}
 
-# ---------------------------------------------------------------------------
-# E.5 — Checkpointing and Result Persistence
-# ---------------------------------------------------------------------------
+def done_keys():
+    if not os.path.exists(RESULTS_FILE): return set()
+    d = pd.read_csv(RESULTS_FILE, dtype=str)
+    return set(zip(d.Alert_ID, d.Model, d.Strategy, d.Run))
 
-def load_existing_results():
-    if os.path.exists(RESULTS_FILE):
-        try:
-            df = pd.read_excel(RESULTS_FILE)
-            print(f"Checkpoint: {len(df)} existing results found.")
-            return df
-        except Exception:
-            return pd.DataFrame()
-    return pd.DataFrame()
-
-
-def already_done(existing_df, alert_id, model, strategy, run):
-    if existing_df.empty:
-        return False
-    mask = (
-        (existing_df["Alert_ID"].astype(str) == str(alert_id)) &
-        (existing_df["Model"] == model) &
-        (existing_df["Strategy"] == strategy) &
-        (existing_df["Run"] == run)
-    )
-    return mask.any()
-
-
-def save_result(row_data):
-    if os.path.exists(RESULTS_FILE):
-        existing = pd.read_excel(RESULTS_FILE)
-        updated  = pd.concat([existing, pd.DataFrame([row_data])], ignore_index=True)
-    else:
-        updated = pd.DataFrame([row_data])
-    updated.to_excel(RESULTS_FILE, index=False)
-
-
-# ---------------------------------------------------------------------------
-# E.6 — Main Execution Loop
-# ---------------------------------------------------------------------------
-# Accepts a model and strategy via command-line arguments, executes three
-# repeated runs across all alerts in the evaluation dataset, and writes each
-# classification result to the results file incrementally.
+COLS = ["Alert_ID","Platform","Model","Strategy","Run","Verdict","Confidence","Reason","Evidence",
+        "Parse_Success","Status","Raw_Response","Inference_Time_s","Prompt_Tokens","Output_Tokens","Done_Reason","Seed","Num_Predict","Timestamp"]
+def save(row):
+    new = not os.path.exists(RESULTS_FILE)
+    with open(RESULTS_FILE, "a", newline="", encoding="utf-8") as f:
+        w = csv.DictWriter(f, fieldnames=COLS)
+        if new: w.writeheader()
+        w.writerow(row)
 
 def main():
-    parser = argparse.ArgumentParser(description="SOC LLM Triage Pipeline")
-    parser.add_argument("--model",    required=True, choices=["llama3.1:8b", "mistral:7b"])
-    parser.add_argument("--strategy", required=True, choices=["zero_shot", "few_shot", "chain_of_thought"])
-    args = parser.parse_args()
-    model, strategy = args.model, args.strategy
-    timeout = TIMEOUTS[model][strategy]
-
-    input_df    = pd.read_excel(INPUT_FILE)
-    fs_df       = pd.read_excel(FEWSHOT_FILE)
-    existing_df = load_existing_results()
-    total       = len(input_df) * RUNS
-    completed = skipped = errors = 0
-
-    for run in range(1, RUNS + 1):
-        for idx, alert_row in input_df.iterrows():
-            alert_id   = alert_row["Alert_ID"]
-            platform   = alert_row["Platform"]
-            alert_desc = alert_row["Alert_Description"]
-
-            if already_done(existing_df, alert_id, model, strategy, run):
-                skipped += 1; completed += 1; continue
-
-            if strategy == "zero_shot":
-                prompt = build_zero_shot(alert_desc)
-            elif strategy == "few_shot":
-                prompt = build_few_shot(alert_desc, fs_df)
-            else:
-                prompt = build_cot(alert_desc)
-
-            t0 = time.time()
-            raw, api_status = call_ollama(model, prompt, timeout)
-            inference_time  = round(time.time() - t0, 1)
-
-            if api_status == "OK" and raw:
-                parsed, parse_status = parse_response(raw)
-            else:
-                parsed, parse_status = None, api_status
-
-            if parsed:
-                verdict, confidence = parsed.get("verdict", "PARSE_ERROR"), parsed.get("confidence", "")
-                reason, evidence = parsed.get("reason", ""), parsed.get("evidence", "")
-                success = True
-            else:
-                verdict, confidence, reason, evidence = parse_status, "", "", ""
-                success = False; errors += 1
-
-            save_result({
-                "Alert_ID": str(alert_id), "Platform": platform, "Alert_Description": alert_desc,
-                "Model": model, "Strategy": strategy, "Run": run,
-                "Verdict": verdict, "Confidence": confidence, "Reason": reason, "Evidence": evidence,
-                "Parse_Success": success, "Raw_Response": (raw or "")[:500],
-                "Inference_Time_s": inference_time,
-                "Timestamp": datetime.now().strftime("%Y-%m-%d %H:%M:%S"),
-            })
-            completed += 1
-
-    print(f"Done. Completed: {completed}/{total}  Skipped (checkpoint): {skipped}  Errors: {errors}")
-
-
-if __name__ == "__main__":
-    main()
+    ap = argparse.ArgumentParser()
+    ap.add_argument("--model", required=True, choices=list(TIMEOUTS))
+    ap.add_argument("--strategy", required=True, choices=["zero_shot", "few_shot", "chain_of_thought"])
+    ap.add_argument("--dry-run", action="store_true", help="print first prompt and stop")
+    ap.add_argument("--input", default=INPUT_FILE, help="input CSV (default: full 196-row file)")
+    ap.add_argument("--results", default=None, help="results CSV (default: Classification_Results_Raw_v3.csv)")
+    ap.add_argument("--limit", type=int, default=None, help="only the first N evaluation alerts")
+    ap.add_argument("--runs", type=int, default=RUNS)
+    ap.add_argument("--ids-file", default=None, help="text file of Alert_IDs to run (one per line)")
+    a = ap.parse_args()
+    global RESULTS_FILE
+    if a.results: RESULTS_FILE = a.results
+    df = pd.read_csv(a.input, dtype=str, keep_default_na=False)
+    df = df[df["Split"] == "evaluation"].reset_index(drop=True)
+    if a.ids_file: df = df[df["Alert_ID"].isin(open(a.ids_file).read().split())].reset_index(drop=True)
+    if a.limit: df = df.head(a.limit)
+    fs = pd.read_csv(FEWSHOT_FILE, dtype=str, keep_default_na=False)
+    build = {"zero_shot": lambda r: build_zero_shot(r), "chain_of_thought": lambda r: build_cot(r),
+             "few_shot": lambda r: build_few_shot(r, fs)}[a.strategy]
+    if a.dry_run:
+        p = build(df.iloc[0]); print(p); print("\nchars:", len(p)); return
+    try: ver = requests.get(f"{OLLAMA}/api/version", timeout=10).json().get("version")
+    except Exception: ver = None
+    print("ollama version:", ver); print("model info:", model_info(a.model)); print("options (seed = run no.):", options_for(a.strategy, 1))
+    done = done_keys(); timeout = TIMEOUTS[a.model][a.strategy]
+    for run in range(1, a.runs + 1):
+        for _, r in df.iterrows():
+            if (r["Alert_ID"], a.model, a.strategy, str(run)) in done: continue
+            t0 = time.time(); raw, st, meta = call_ollama(a.model, build(r), timeout, options_for(a.strategy, run))
+            dt = round(time.time() - t0, 1)
+            parsed, ps = parse_response(raw) if st == "OK" and raw else (None, st)
+            save({"Alert_ID": r["Alert_ID"], "Platform": r["Platform"], "Model": a.model, "Strategy": a.strategy,
+                  "Run": run, "Verdict": parsed["verdict"] if parsed else ps,
+                  "Confidence": parsed.get("confidence", "") if parsed else "",
+                  "Reason": parsed.get("reason", "") if parsed else "", "Evidence": parsed.get("evidence", "") if parsed else "",
+                  "Parse_Success": bool(parsed), "Status": ("TRUNCATED" if meta.get("done_reason") == "length" and not parsed else ps), "Raw_Response": raw or "",
+                  "Inference_Time_s": dt, "Prompt_Tokens": meta.get("prompt_tokens"), "Output_Tokens": meta.get("output_tokens"), "Done_Reason": meta.get("done_reason"), "Seed": run, "Num_Predict": NUM_PREDICT[a.strategy],
+                  "Timestamp": datetime.now().strftime("%Y-%m-%d %H:%M:%S")})
+if __name__ == "__main__": main()

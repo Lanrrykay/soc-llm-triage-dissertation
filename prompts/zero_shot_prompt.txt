@@ -4,7 +4,11 @@ system deployed in a small or medium enterprise environment.
 
 Your task is to classify each alert as either Interesting or Not
 Interesting based solely on the observable evidence in the alert
-description.
+record provided. The record contains the same fields a human analyst
+sees: Wazuh rule level, rule description, MITRE ATT&CK technique where
+mapped, an enriched alert description, and, where available, the
+command-level fields for the endpoint. A field marked "none" had no
+value in the record.
 
 Use the following definitions:
 - Interesting: The alert describes activity that warrants further
@@ -23,7 +27,7 @@ structure:
   "verdict": "Interesting" or "Not Interesting",
   "confidence": "High", "Medium", or "Low",
   "reason": "One sentence explaining your verdict",
-  "evidence": "The specific detail from the alert description that
+  "evidence": "The specific detail from the alert record that
               most strongly supports your verdict"
 }
 
